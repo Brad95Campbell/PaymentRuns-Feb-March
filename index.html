@@ -11,13 +11,10 @@
     --sg-blue:    #0195D6;
     --sg-teal:    #4DB1B3;
     --sg-teal-dk: #2a8a8c;
-    --sg-red:     #E83430;
-    --sg-orange:  #E66407;
     --sg-navy-lt: #e8f0f9;
     --sg-gray-50: #f7f8fa;
     --sg-gray-100:#eef0f3;
     --sg-gray-200:#d8dce3;
-    --sg-gray-400:#9ca3af;
     --sg-gray-600:#6b7280;
     --sg-gray-800:#1f2937;
     --white: #ffffff;
@@ -25,111 +22,95 @@
     --radius-md: 10px;
     --radius-lg: 14px;
     --shadow-sm: 0 1px 3px rgba(15,82,153,0.08);
-    --shadow-md: 0 4px 12px rgba(15,82,153,0.12);
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--sg-gray-50); color: var(--sg-gray-800); min-height: 100vh; }
 
-  /* Header */
   header { background: var(--sg-navy); border-bottom: 4px solid var(--sg-blue); }
   .header-inner { max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .brand { display: flex; align-items: center; gap: 14px; }
   .brand-badge { width: 44px; height: 44px; background: var(--sg-blue); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -1px; flex-shrink: 0; }
-  .brand-text h1 { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: 0.01em; }
+  .brand-text h1 { font-size: 18px; font-weight: 700; color: #fff; }
   .brand-text p { font-size: 12px; color: var(--sg-teal); margin-top: 2px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
   .header-meta { font-size: 12px; color: rgba(255,255,255,0.6); text-align: right; line-height: 1.6; }
   .header-meta strong { color: rgba(255,255,255,0.9); }
 
-  /* Primary nav */
   .primary-nav { background: #fff; border-bottom: 1px solid var(--sg-gray-200); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 20; }
-  .primary-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; gap: 0; overflow-x: auto; }
-  .primary-tab { padding: 14px 24px; font-size: 13px; font-weight: 700; color: var(--sg-gray-600); background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.03em; text-transform: uppercase; font-size: 12px; }
+  .primary-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; overflow-x: auto; }
+  .primary-tab { padding: 14px 24px; font-size: 12px; font-weight: 700; color: var(--sg-gray-600); background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s; letter-spacing: 0.03em; text-transform: uppercase; }
   .primary-tab:hover { color: var(--sg-navy); }
   .primary-tab.active { color: var(--sg-navy); border-bottom-color: var(--sg-blue); }
-  .primary-tab.tab-ca.active { border-bottom-color: var(--sg-teal); color: var(--sg-teal-dk); }
-  .primary-tab.tab-us.active { border-bottom-color: var(--sg-blue); color: var(--sg-navy); }
+  .primary-tab.tab-ca.active { color: var(--sg-teal-dk); border-bottom-color: var(--sg-teal); }
 
-  /* Secondary nav (month tabs) */
-  .secondary-nav { background: var(--sg-gray-50); border-bottom: 1px solid var(--sg-gray-200); }
-  .secondary-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; gap: 0; overflow-x: auto; }
-  .secondary-tab { padding: 10px 20px; font-size: 13px; font-weight: 600; color: var(--sg-gray-600); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: color 0.15s, border-color 0.15s; }
+  .secondary-nav { background: var(--sg-gray-50); border-bottom: 1px solid var(--sg-gray-200); display: none; }
+  .secondary-nav.visible { display: block; }
+  .secondary-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; overflow-x: auto; }
+  .secondary-tab { padding: 10px 20px; font-size: 13px; font-weight: 600; color: var(--sg-gray-600); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s; }
   .secondary-tab:hover { color: var(--sg-navy); }
   .secondary-tab.active { color: var(--sg-navy); border-bottom-color: var(--sg-navy); }
-  .secondary-tab.active.ca-sub { border-bottom-color: var(--sg-teal); color: var(--sg-teal-dk); }
-  .secondary-tab.active.us-sub { border-bottom-color: var(--sg-blue); color: var(--sg-navy); }
+  .secondary-tab.ca-style.active { color: var(--sg-teal-dk); border-bottom-color: var(--sg-teal); }
 
-  /* Main */
   main { max-width: 1200px; margin: 0 auto; padding: 32px; }
 
-  /* Section label */
   .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sg-blue); margin-bottom: 12px; margin-top: 28px; display: flex; align-items: center; gap: 8px; }
   .section-label:first-child { margin-top: 0; }
   .section-label.teal { color: var(--sg-teal-dk); }
   .section-label::after { content: ''; flex: 1; height: 1px; background: var(--sg-gray-200); }
 
-  /* Metrics */
   .metrics { display: grid; gap: 14px; margin-bottom: 24px; }
-  .metrics-4 { grid-template-columns: repeat(4, 1fr); }
-  .metrics-3 { grid-template-columns: repeat(3, 1fr); }
-  .metrics-2 { grid-template-columns: repeat(2, 1fr); }
+  .metrics-4 { grid-template-columns: repeat(4,1fr); }
+  .metrics-3 { grid-template-columns: repeat(3,1fr); }
   .metric-card { background: #fff; border: 1px solid var(--sg-gray-200); border-radius: var(--radius-md); padding: 18px 20px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
   .metric-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent, var(--sg-navy)); }
   .metric-card .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sg-gray-600); margin-bottom: 8px; }
   .metric-card .value { font-size: 26px; font-weight: 700; color: var(--sg-navy); line-height: 1; }
-  .metric-card .sub { font-size: 11px; color: var(--sg-gray-600); margin-top: 6px; }
   .metric-card .value.teal { color: var(--sg-teal-dk); }
+  .metric-card .sub { font-size: 11px; color: var(--sg-gray-600); margin-top: 6px; }
 
-  /* Chart card */
   .chart-card { background: #fff; border: 1px solid var(--sg-gray-200); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 14px; }
   .chart-title { font-size: 13px; font-weight: 700; color: var(--sg-navy); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
   .chart-title .bar { width: 4px; height: 16px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
-
-  /* Two-col chart grid */
   .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
 
-  /* Legend */
   .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
   .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--sg-gray-600); }
   .legend-swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
 
-  /* Table */
   .table-card { background: #fff; border: 1px solid var(--sg-gray-200); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   thead tr { background: var(--sg-navy); }
-  .thead-teal thead tr { background: var(--sg-teal-dk); }
   thead th { padding: 12px 16px; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
   thead th.amt { text-align: right; }
-  tbody tr { border-bottom: 1px solid var(--sg-gray-100); transition: background 0.1s; }
+  tbody tr { border-bottom: 1px solid var(--sg-gray-100); transition: background .1s; }
   tbody tr:last-child { border-bottom: none; }
   tbody tr:hover { background: var(--sg-gray-50); }
   tbody td { padding: 11px 16px; color: var(--sg-gray-800); }
   tbody td.amt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--sg-navy); }
   tfoot tr { background: var(--sg-navy-lt); border-top: 2px solid var(--sg-navy); }
-  .tfoot-teal tfoot tr { background: #e7f7f7; border-top-color: var(--sg-teal-dk); }
   tfoot td { padding: 12px 16px; font-weight: 700; color: var(--sg-navy); font-size: 13px; }
   tfoot td.amt { text-align: right; font-variant-numeric: tabular-nums; }
 
-  /* Badges */
-  .badge { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; }
+  .table-teal thead tr { background: var(--sg-teal-dk); }
+  .table-teal tfoot tr { background: #e7f7f7; border-top-color: var(--sg-teal-dk); }
+  .table-teal tfoot td { color: var(--sg-teal-dk); }
+  .table-teal tbody td.amt { color: var(--sg-teal-dk); }
+
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; }
   .badge-jpm { background: #e8f0f9; color: #0F5299; }
   .badge-boa { background: #e0f4fc; color: #0195D6; }
   .badge-bnpp { background: #e7f7f7; color: #2a8a8c; }
   .method-pill { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; background: var(--sg-gray-100); color: var(--sg-gray-600); }
 
-  /* Divider between month sections */
-  .month-divider { border: none; border-top: 2px dashed var(--sg-gray-200); margin: 36px 0; }
-
-  /* Pane visibility */
   .primary-pane { display: none; }
   .primary-pane.active { display: block; }
-  .month-section { display: none; }
-  .month-section.active { display: block; }
+  .sub-pane { display: none; }
+  .sub-pane.active { display: block; }
 
   @media (max-width: 768px) {
     main { padding: 16px; }
     .header-inner { padding: 16px; }
-    .metrics-4 { grid-template-columns: repeat(2, 1fr); }
-    .metrics-3 { grid-template-columns: repeat(2, 1fr); }
+    .metrics-4 { grid-template-columns: repeat(2,1fr); }
+    .metrics-3 { grid-template-columns: repeat(2,1fr); }
     .chart-grid { grid-template-columns: 1fr; }
     .metric-card .value { font-size: 20px; }
   }
@@ -153,119 +134,125 @@
   </div>
 </header>
 
-<!-- Primary nav -->
 <nav class="primary-nav">
   <div class="primary-nav-inner">
-    <button class="primary-tab active" data-primary="overview">Overview</button>
+    <button class="primary-tab active" data-primary="global">Overview</button>
     <button class="primary-tab tab-ca" data-primary="ca">CertainTeed CA</button>
     <button class="primary-tab tab-us" data-primary="us">CertainTeed US</button>
   </div>
 </nav>
 
-<!-- Secondary nav (hidden for overview) -->
-<div class="secondary-nav" id="secondary-nav" style="display:none">
-  <div class="secondary-nav-inner" id="secondary-nav-inner"></div>
+<div class="secondary-nav" id="sec-nav">
+  <div class="secondary-nav-inner" id="sec-nav-inner"></div>
 </div>
 
 <main>
 
-  <!-- ══ OVERVIEW ══ -->
-  <div id="primary-overview" class="primary-pane active">
-    <div class="section-label">Combined summary — all entities</div>
+  <!-- ══════════ GLOBAL OVERVIEW ══════════ -->
+  <div id="primary-global" class="primary-pane active">
+    <div class="section-label">Summary totals</div>
     <div class="metrics metrics-4">
       <div class="metric-card" style="--accent:#4DB1B3">
         <div class="label">CT CA — February</div>
-        <div class="value teal" id="ov-ca-feb"></div>
+        <div class="value teal" id="g-ca-feb"></div>
         <div class="sub">BoA + BNPP</div>
       </div>
       <div class="metric-card" style="--accent:#2a8a8c">
         <div class="label">CT CA — March</div>
-        <div class="value teal" id="ov-ca-mar"></div>
+        <div class="value teal" id="g-ca-mar"></div>
         <div class="sub">BoA + BNPP</div>
       </div>
       <div class="metric-card" style="--accent:#0195D6">
         <div class="label">CT US — February</div>
-        <div class="value" id="ov-us-feb"></div>
+        <div class="value" id="g-us-feb"></div>
         <div class="sub">JPM + BNPP</div>
       </div>
       <div class="metric-card" style="--accent:#0F5299">
         <div class="label">CT US — March</div>
-        <div class="value" id="ov-us-mar"></div>
+        <div class="value" id="g-us-mar"></div>
         <div class="sub">JPM + BNPP</div>
       </div>
     </div>
 
     <div class="section-label">Totals by entity &amp; month</div>
     <div class="chart-card">
-      <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Payment run totals — CT CA &amp; CT US</div>
+      <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Payment run totals</div>
       <div class="legend">
         <div class="legend-item"><div class="legend-swatch" style="background:#4DB1B3"></div>CT CA — Feb</div>
         <div class="legend-item"><div class="legend-swatch" style="background:#2a8a8c"></div>CT CA — Mar</div>
         <div class="legend-item"><div class="legend-swatch" style="background:#0195D6"></div>CT US — Feb</div>
         <div class="legend-item"><div class="legend-swatch" style="background:#0F5299"></div>CT US — Mar</div>
       </div>
-      <div style="position:relative;height:280px">
-        <canvas id="c-overview" role="img" aria-label="Bar chart comparing CT CA and CT US payment totals for Feb and Mar 2026."></canvas>
+      <div style="position:relative;height:260px">
+        <canvas id="c-global-totals" role="img" aria-label="Bar chart of payment run totals for all entity/month combinations."></canvas>
       </div>
     </div>
 
-    <div class="section-label">Payment runs by exact date — all entities</div>
+    <div class="section-label">All payment runs by exact date</div>
     <div class="chart-card">
-      <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Run amounts by date (grouped)</div>
+      <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Run amounts by date — all entities</div>
       <div class="legend">
         <div class="legend-item"><div class="legend-swatch" style="background:#4DB1B3"></div>CT CA — Feb</div>
         <div class="legend-item"><div class="legend-swatch" style="background:#2a8a8c"></div>CT CA — Mar</div>
         <div class="legend-item"><div class="legend-swatch" style="background:#0195D6"></div>CT US — Feb</div>
         <div class="legend-item"><div class="legend-swatch" style="background:#0F5299"></div>CT US — Mar</div>
       </div>
-      <div style="position:relative;height:320px">
-        <canvas id="c-all-dates" role="img" aria-label="Grouped bar chart of payment run totals by exact date for all entities."></canvas>
+      <div style="position:relative;height:300px">
+        <canvas id="c-global-dates" role="img" aria-label="Grouped bar chart of all payment runs by exact date."></canvas>
       </div>
     </div>
+
+    <div class="section-label">All payment runs — detail</div>
+    <div class="table-card"><table id="t-global"></table></div>
   </div>
 
-  <!-- ══ CT CA ══ -->
+  <!-- ══════════ CT CA ══════════ -->
   <div id="primary-ca" class="primary-pane">
 
-    <!-- CA Overview sub-section (always visible at top) -->
-    <div class="section-label teal">CertainTeed CA — overview</div>
-    <div class="metrics metrics-3">
-      <div class="metric-card" style="--accent:#4DB1B3">
-        <div class="label">February total</div>
-        <div class="value teal" id="ca-ov-feb"></div>
-        <div class="sub">BoA + BNPP</div>
-      </div>
-      <div class="metric-card" style="--accent:#2a8a8c">
-        <div class="label">March total</div>
-        <div class="value teal" id="ca-ov-mar"></div>
-        <div class="sub">BoA + BNPP</div>
-      </div>
-      <div class="metric-card" style="--accent:#0F5299">
-        <div class="label">Feb + Mar combined</div>
-        <div class="value" id="ca-ov-total"></div>
-      </div>
-    </div>
-
-    <div class="chart-grid">
-      <div class="chart-card">
-        <div class="chart-title"><span class="bar" style="background:#4DB1B3"></span>Feb vs March total</div>
-        <div style="position:relative;height:200px">
-          <canvas id="c-ca-overview" role="img" aria-label="Bar chart comparing CT CA February and March totals."></canvas>
+    <!-- CA › Overview -->
+    <div id="ca-sub-overview" class="sub-pane active">
+      <div class="section-label teal">CertainTeed CA — overview</div>
+      <div class="metrics metrics-3">
+        <div class="metric-card" style="--accent:#4DB1B3">
+          <div class="label">February total</div>
+          <div class="value teal" id="ca-ov-feb"></div>
+          <div class="sub">BoA + BNPP</div>
+        </div>
+        <div class="metric-card" style="--accent:#2a8a8c">
+          <div class="label">March total</div>
+          <div class="value teal" id="ca-ov-mar"></div>
+          <div class="sub">BoA + BNPP</div>
+        </div>
+        <div class="metric-card" style="--accent:#0F5299">
+          <div class="label">Feb + Mar combined</div>
+          <div class="value" id="ca-ov-combined"></div>
         </div>
       </div>
-      <div class="chart-card">
-        <div class="chart-title"><span class="bar" style="background:#4DB1B3"></span>Run amounts by date</div>
-        <div style="position:relative;height:200px">
-          <canvas id="c-ca-dates-both" role="img" aria-label="Grouped bar chart of CT CA runs by date for Feb and Mar."></canvas>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-title"><span class="bar" style="background:#4DB1B3"></span>Feb vs March total</div>
+          <div style="position:relative;height:200px">
+            <canvas id="c-ca-ov-bar" role="img" aria-label="Bar chart comparing CT CA Feb and March totals."></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><span class="bar" style="background:#4DB1B3"></span>Run amounts by date — both months</div>
+          <div class="legend">
+            <div class="legend-item"><div class="legend-swatch" style="background:#4DB1B3"></div>February</div>
+            <div class="legend-item"><div class="legend-swatch" style="background:#2a8a8c"></div>March</div>
+          </div>
+          <div style="position:relative;height:165px">
+            <canvas id="c-ca-ov-dates" role="img" aria-label="Grouped bar chart of CT CA runs by date for both months."></canvas>
+          </div>
         </div>
       </div>
+      <div class="section-label teal">All CT CA payment runs</div>
+      <div class="table-card table-teal"><table id="t-ca-all"></table></div>
     </div>
 
-    <hr class="month-divider">
-
-    <!-- CA Month sub-sections -->
-    <div id="ca-month-feb" class="month-section active">
-      <div class="section-label teal">February 2026</div>
+    <!-- CA › February -->
+    <div id="ca-sub-feb" class="sub-pane">
+      <div class="section-label teal">CertainTeed CA — February 2026</div>
       <div class="metrics metrics-3">
         <div class="metric-card" style="--accent:#4DB1B3">
           <div class="label">Total</div>
@@ -282,16 +269,17 @@
       </div>
       <div class="chart-card">
         <div class="chart-title"><span class="bar" style="background:#4DB1B3"></span>Amount by payment run date</div>
-        <div style="position:relative;height:220px">
+        <div style="position:relative;height:230px">
           <canvas id="c-ca-feb" role="img" aria-label="Bar chart of CT CA February payment runs by date."></canvas>
         </div>
       </div>
       <div class="section-label teal">Run detail</div>
-      <div class="table-card thead-teal tfoot-teal"><table id="t-ca-feb"></table></div>
+      <div class="table-card table-teal"><table id="t-ca-feb"></table></div>
     </div>
 
-    <div id="ca-month-mar" class="month-section">
-      <div class="section-label teal">March 2026</div>
+    <!-- CA › March -->
+    <div id="ca-sub-mar" class="sub-pane">
+      <div class="section-label teal">CertainTeed CA — March 2026</div>
       <div class="metrics metrics-3">
         <div class="metric-card" style="--accent:#2a8a8c">
           <div class="label">Total</div>
@@ -308,58 +296,63 @@
       </div>
       <div class="chart-card">
         <div class="chart-title"><span class="bar" style="background:#2a8a8c"></span>Amount by payment run date</div>
-        <div style="position:relative;height:220px">
+        <div style="position:relative;height:230px">
           <canvas id="c-ca-mar" role="img" aria-label="Bar chart of CT CA March payment runs by date."></canvas>
         </div>
       </div>
       <div class="section-label teal">Run detail</div>
-      <div class="table-card thead-teal tfoot-teal"><table id="t-ca-mar"></table></div>
+      <div class="table-card table-teal"><table id="t-ca-mar"></table></div>
     </div>
 
   </div>
 
-  <!-- ══ CT US ══ -->
+  <!-- ══════════ CT US ══════════ -->
   <div id="primary-us" class="primary-pane">
 
-    <!-- US Overview sub-section -->
-    <div class="section-label">CertainTeed US — overview</div>
-    <div class="metrics metrics-3">
-      <div class="metric-card" style="--accent:#0195D6">
-        <div class="label">February total</div>
-        <div class="value" id="us-ov-feb"></div>
-        <div class="sub">JPM + BNPP</div>
-      </div>
-      <div class="metric-card" style="--accent:#0F5299">
-        <div class="label">March total</div>
-        <div class="value" id="us-ov-mar"></div>
-        <div class="sub">JPM + BNPP</div>
-      </div>
-      <div class="metric-card" style="--accent:#0F5299">
-        <div class="label">Feb + Mar combined</div>
-        <div class="value" id="us-ov-total"></div>
-      </div>
-    </div>
-
-    <div class="chart-grid">
-      <div class="chart-card">
-        <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Feb vs March total</div>
-        <div style="position:relative;height:200px">
-          <canvas id="c-us-overview" role="img" aria-label="Bar chart comparing CT US February and March totals."></canvas>
+    <!-- US › Overview -->
+    <div id="us-sub-overview" class="sub-pane active">
+      <div class="section-label">CertainTeed US — overview</div>
+      <div class="metrics metrics-3">
+        <div class="metric-card" style="--accent:#0195D6">
+          <div class="label">February total</div>
+          <div class="value" id="us-ov-feb"></div>
+          <div class="sub">JPM + BNPP</div>
+        </div>
+        <div class="metric-card" style="--accent:#0F5299">
+          <div class="label">March total</div>
+          <div class="value" id="us-ov-mar"></div>
+          <div class="sub">JPM + BNPP</div>
+        </div>
+        <div class="metric-card" style="--accent:#0F5299">
+          <div class="label">Feb + Mar combined</div>
+          <div class="value" id="us-ov-combined"></div>
         </div>
       </div>
-      <div class="chart-card">
-        <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Run amounts by date</div>
-        <div style="position:relative;height:200px">
-          <canvas id="c-us-dates-both" role="img" aria-label="Grouped bar chart of CT US runs by date for Feb and Mar."></canvas>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Feb vs March total</div>
+          <div style="position:relative;height:200px">
+            <canvas id="c-us-ov-bar" role="img" aria-label="Bar chart comparing CT US Feb and March totals."></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Run amounts by date — both months</div>
+          <div class="legend">
+            <div class="legend-item"><div class="legend-swatch" style="background:#0195D6"></div>February</div>
+            <div class="legend-item"><div class="legend-swatch" style="background:#0F5299"></div>March</div>
+          </div>
+          <div style="position:relative;height:165px">
+            <canvas id="c-us-ov-dates" role="img" aria-label="Grouped bar chart of CT US runs by date for both months."></canvas>
+          </div>
         </div>
       </div>
+      <div class="section-label">All CT US payment runs</div>
+      <div class="table-card"><table id="t-us-all"></table></div>
     </div>
 
-    <hr class="month-divider">
-
-    <!-- US Month sub-sections -->
-    <div id="us-month-feb" class="month-section active">
-      <div class="section-label">February 2026</div>
+    <!-- US › February -->
+    <div id="us-sub-feb" class="sub-pane">
+      <div class="section-label">CertainTeed US — February 2026</div>
       <div class="metrics metrics-3">
         <div class="metric-card" style="--accent:#0195D6">
           <div class="label">Total</div>
@@ -376,7 +369,7 @@
       </div>
       <div class="chart-card">
         <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Amount by payment run date</div>
-        <div style="position:relative;height:220px">
+        <div style="position:relative;height:230px">
           <canvas id="c-us-feb" role="img" aria-label="Bar chart of CT US February payment runs by date."></canvas>
         </div>
       </div>
@@ -384,8 +377,9 @@
       <div class="table-card"><table id="t-us-feb"></table></div>
     </div>
 
-    <div id="us-month-mar" class="month-section">
-      <div class="section-label">March 2026</div>
+    <!-- US › March -->
+    <div id="us-sub-mar" class="sub-pane">
+      <div class="section-label">CertainTeed US — March 2026</div>
       <div class="metrics metrics-3">
         <div class="metric-card" style="--accent:#0F5299">
           <div class="label">Total</div>
@@ -402,7 +396,7 @@
       </div>
       <div class="chart-card">
         <div class="chart-title"><span class="bar" style="background:#0F5299"></span>Amount by payment run date</div>
-        <div style="position:relative;height:220px">
+        <div style="position:relative;height:230px">
           <canvas id="c-us-mar" role="img" aria-label="Bar chart of CT US March payment runs by date."></canvas>
         </div>
       </div>
@@ -482,220 +476,193 @@ const rows = [
 ];
 
 const C = { caFeb:'#4DB1B3', caMar:'#2a8a8c', usFeb:'#0195D6', usMar:'#0F5299' };
-const fmtM = v => '$' + (v/1e6).toFixed(1) + 'M';
-const fmtFull = v => '$' + v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const sumArr = a => a.reduce((s,r) => s+r.amt, 0);
-const filter = (e,m) => rows.filter(r => r.e===e && r.m===m);
+const fmtM    = v => '$'+(v/1e6).toFixed(1)+'M';
+const fmtFull = v => '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sumArr  = a => a.reduce((s,r)=>s+r.amt,0);
+const filter  = (e,m) => rows.filter(r=>r.e===e&&r.m===m);
+const filterE = e => rows.filter(r=>r.e===e);
 const uniqueDates = arr => [...new Set(arr.map(r=>r.date))].sort();
 const dateSum = (arr,d) => +(arr.filter(r=>r.date===d).reduce((s,r)=>s+r.amt,0)/1e6).toFixed(3);
 const bankBadge = b => b==='JPM'?'badge-jpm':b==='BoA'?'badge-boa':'badge-bnpp';
+const set = (id,v) => { const el=document.getElementById(id); if(el) el.textContent=v; };
 
 const caFeb=filter('CA','Feb'), caMar=filter('CA','Mar');
 const usFeb=filter('US','Feb'), usMar=filter('US','Mar');
+const caAll=filterE('CA'), usAll=filterE('US');
 
-const set = (id,v) => document.getElementById(id).textContent = v;
-
-// Overview metrics
-set('ov-ca-feb', fmtM(sumArr(caFeb)));
-set('ov-ca-mar', fmtM(sumArr(caMar)));
-set('ov-us-feb', fmtM(sumArr(usFeb)));
-set('ov-us-mar', fmtM(sumArr(usMar)));
-
-// CA overview metrics
+// Metrics
+set('g-ca-feb', fmtM(sumArr(caFeb)));
+set('g-ca-mar', fmtM(sumArr(caMar)));
+set('g-us-feb', fmtM(sumArr(usFeb)));
+set('g-us-mar', fmtM(sumArr(usMar)));
 set('ca-ov-feb', fmtM(sumArr(caFeb)));
 set('ca-ov-mar', fmtM(sumArr(caMar)));
-set('ca-ov-total', fmtM(sumArr(caFeb)+sumArr(caMar)));
-
-// CA month metrics
+set('ca-ov-combined', fmtM(sumArr(caAll)));
 set('ca-feb-total', fmtM(sumArr(caFeb)));
 set('ca-feb-runs', uniqueDates(caFeb).length);
 set('ca-mar-total', fmtM(sumArr(caMar)));
 set('ca-mar-runs', uniqueDates(caMar).length);
-
-// US overview metrics
 set('us-ov-feb', fmtM(sumArr(usFeb)));
 set('us-ov-mar', fmtM(sumArr(usMar)));
-set('us-ov-total', fmtM(sumArr(usFeb)+sumArr(usMar)));
-
-// US month metrics
+set('us-ov-combined', fmtM(sumArr(usAll)));
 set('us-feb-total', fmtM(sumArr(usFeb)));
 set('us-feb-runs', uniqueDates(usFeb).length);
 set('us-mar-total', fmtM(sumArr(usMar)));
 set('us-mar-runs', uniqueDates(usMar).length);
 
-const chartBase = {
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: { legend: { display: false } },
-  scales: {
-    y: { ticks: { callback: v=>'$'+v+'M', color:'#6b7280', font:{size:11} }, grid: { color:'rgba(15,82,153,0.06)' }, border:{display:false} },
-    x: { ticks: { autoSkip:false, maxRotation:45, color:'#6b7280', font:{size:11} }, grid:{display:false}, border:{display:false} }
+// Chart base
+const base = {
+  responsive:true, maintainAspectRatio:false,
+  plugins:{ legend:{display:false} },
+  scales:{
+    y:{ ticks:{callback:v=>'$'+v+'M',color:'#6b7280',font:{size:11}}, grid:{color:'rgba(15,82,153,0.06)'}, border:{display:false} },
+    x:{ ticks:{autoSkip:false,maxRotation:45,color:'#6b7280',font:{size:11}}, grid:{display:false}, border:{display:false} }
   }
 };
+const tip1   = { tooltip:{callbacks:{label:c=>'$'+c.parsed.y.toFixed(1)+'M'}} };
+const tipIdx = { tooltip:{mode:'index',intersect:false,callbacks:{label:c=>c.parsed.y>0?c.dataset.label+': $'+c.parsed.y.toFixed(1)+'M':null,filter:i=>i.parsed.y>0}} };
 
-// Overview total bar
-new Chart(document.getElementById('c-overview'), {
-  type:'bar',
-  data:{
-    labels:['CT CA — Feb','CT CA — Mar','CT US — Feb','CT US — Mar'],
-    datasets:[{
-      data:[sumArr(caFeb),sumArr(caMar),sumArr(usFeb),sumArr(usMar)].map(v=>+(v/1e6).toFixed(2)),
-      backgroundColor:[C.caFeb,C.caMar,C.usFeb,C.usMar],
-      borderRadius:6, borderSkipped:false
-    }]
-  },
-  options:{...chartBase, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>'$'+c.parsed.y.toFixed(1)+'M'}}}}
-});
-
-// Overview grouped by date
-const allDates=[...new Set(rows.map(r=>r.date))].sort();
-new Chart(document.getElementById('c-all-dates'),{
-  type:'bar',
-  data:{
-    labels:allDates,
-    datasets:[
-      {label:'CT CA — Feb',data:allDates.map(d=>dateSum(caFeb,d)||0),backgroundColor:C.caFeb,borderRadius:3},
-      {label:'CT CA — Mar',data:allDates.map(d=>dateSum(caMar,d)||0),backgroundColor:C.caMar,borderRadius:3},
-      {label:'CT US — Feb',data:allDates.map(d=>dateSum(usFeb,d)||0),backgroundColor:C.usFeb,borderRadius:3},
-      {label:'CT US — Mar',data:allDates.map(d=>dateSum(usMar,d)||0),backgroundColor:C.usMar,borderRadius:3},
-    ]
-  },
-  options:{...chartBase, plugins:{legend:{display:false}, tooltip:{mode:'index',intersect:false, callbacks:{label:c=>c.parsed.y>0?c.dataset.label+': $'+c.parsed.y.toFixed(1)+'M':null, filter:i=>i.parsed.y>0}}}}
-});
-
-// CA overview comparison
-new Chart(document.getElementById('c-ca-overview'),{
-  type:'bar',
-  data:{
-    labels:['February','March'],
-    datasets:[{data:[+(sumArr(caFeb)/1e6).toFixed(2),+(sumArr(caMar)/1e6).toFixed(2)],backgroundColor:[C.caFeb,C.caMar],borderRadius:6,borderSkipped:false}]
-  },
-  options:{...chartBase, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>'$'+c.parsed.y.toFixed(1)+'M'}}}}
-});
-
-// CA grouped by date (both months)
-const caDates=[...new Set([...caFeb,...caMar].map(r=>r.date))].sort();
-new Chart(document.getElementById('c-ca-dates-both'),{
-  type:'bar',
-  data:{
-    labels:caDates,
-    datasets:[
-      {label:'Feb',data:caDates.map(d=>dateSum(caFeb,d)||0),backgroundColor:C.caFeb,borderRadius:3},
-      {label:'Mar',data:caDates.map(d=>dateSum(caMar,d)||0),backgroundColor:C.caMar,borderRadius:3},
-    ]
-  },
-  options:{...chartBase, plugins:{legend:{display:false}, tooltip:{mode:'index',intersect:false, callbacks:{label:c=>c.parsed.y>0?c.dataset.label+': $'+c.parsed.y.toFixed(1)+'M':null, filter:i=>i.parsed.y>0}}}}
-});
-
-// US overview comparison
-new Chart(document.getElementById('c-us-overview'),{
-  type:'bar',
-  data:{
-    labels:['February','March'],
-    datasets:[{data:[+(sumArr(usFeb)/1e6).toFixed(2),+(sumArr(usMar)/1e6).toFixed(2)],backgroundColor:[C.usFeb,C.usMar],borderRadius:6,borderSkipped:false}]
-  },
-  options:{...chartBase, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>'$'+c.parsed.y.toFixed(1)+'M'}}}}
-});
-
-// US grouped by date (both months)
-const usDates=[...new Set([...usFeb,...usMar].map(r=>r.date))].sort();
-new Chart(document.getElementById('c-us-dates-both'),{
-  type:'bar',
-  data:{
-    labels:usDates,
-    datasets:[
-      {label:'Feb',data:usDates.map(d=>dateSum(usFeb,d)||0),backgroundColor:C.usFeb,borderRadius:3},
-      {label:'Mar',data:usDates.map(d=>dateSum(usMar,d)||0),backgroundColor:C.usMar,borderRadius:3},
-    ]
-  },
-  options:{...chartBase, plugins:{legend:{display:false}, tooltip:{mode:'index',intersect:false, callbacks:{label:c=>c.parsed.y>0?c.dataset.label+': $'+c.parsed.y.toFixed(1)+'M':null, filter:i=>i.parsed.y>0}}}}
-});
-
-// Per-month bar charts
-function makeBar(id, arr, color) {
-  const dates = uniqueDates(arr);
+function mkBar(id, labels, data, colors) {
+  const bg = Array.isArray(colors) ? colors : Array(labels.length).fill(colors);
   new Chart(document.getElementById(id),{
     type:'bar',
-    data:{labels:dates,datasets:[{data:dates.map(d=>dateSum(arr,d)),backgroundColor:color,borderRadius:6,borderSkipped:false}]},
-    options:{...chartBase, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>'$'+c.parsed.y.toFixed(1)+'M'}}}}
+    data:{labels,datasets:[{data,backgroundColor:bg,borderRadius:6,borderSkipped:false}]},
+    options:{...base,plugins:{...base.plugins,...tip1}}
   });
 }
-makeBar('c-ca-feb',caFeb,C.caFeb);
-makeBar('c-ca-mar',caMar,C.caMar);
-makeBar('c-us-feb',usFeb,C.usFeb);
-makeBar('c-us-mar',usMar,C.usMar);
-
-// Tables
-function makeTable(id, arr, isTeal) {
-  const t = document.getElementById(id);
-  const total = sumArr(arr);
-  const hdr = isTeal ? 'style="background:#2a8a8c"' : '';
-  const ftr = isTeal ? 'style="background:#e7f7f7;border-top:2px solid #2a8a8c"' : '';
-  const ftc = isTeal ? 'style="color:#2a8a8c"' : '';
-  t.innerHTML =
-    `<thead><tr ${hdr}><th>Date</th><th>Bank</th><th>Method</th><th class="amt">Amount</th></tr></thead>` +
-    '<tbody>' +
-    arr.map(r=>`<tr><td>${r.date}</td><td><span class="badge ${bankBadge(r.bank)}">${r.bank}</span></td><td><span class="method-pill">${r.method}</span></td><td class="amt">${fmtFull(r.amt)}</td></tr>`).join('') +
-    '</tbody>' +
-    `<tfoot><tr ${ftr}><td colspan="3" ${ftc}>Total</td><td class="amt" ${ftc}>${fmtFull(total)}</td></tr></tfoot>`;
+function mkGrouped(id, labels, datasets) {
+  new Chart(document.getElementById(id),{
+    type:'bar',
+    data:{labels,datasets},
+    options:{...base,plugins:{...base.plugins,...tipIdx}}
+  });
 }
-makeTable('t-ca-feb',caFeb,true);
-makeTable('t-ca-mar',caMar,true);
-makeTable('t-us-feb',usFeb,false);
-makeTable('t-us-mar',usMar,false);
 
-// Secondary nav config
-const secondaryConfig = {
+// ── Charts ─────────────────────────────────────────
+
+// Global totals
+mkBar('c-global-totals',
+  ['CT CA — Feb','CT CA — Mar','CT US — Feb','CT US — Mar'],
+  [sumArr(caFeb),sumArr(caMar),sumArr(usFeb),sumArr(usMar)].map(v=>+(v/1e6).toFixed(2)),
+  [C.caFeb,C.caMar,C.usFeb,C.usMar]
+);
+
+// Global grouped by date
+const allDates=[...new Set(rows.map(r=>r.date))].sort();
+mkGrouped('c-global-dates', allDates, [
+  {label:'CT CA — Feb',data:allDates.map(d=>dateSum(caFeb,d)||0),backgroundColor:C.caFeb,borderRadius:3},
+  {label:'CT CA — Mar',data:allDates.map(d=>dateSum(caMar,d)||0),backgroundColor:C.caMar,borderRadius:3},
+  {label:'CT US — Feb',data:allDates.map(d=>dateSum(usFeb,d)||0),backgroundColor:C.usFeb,borderRadius:3},
+  {label:'CT US — Mar',data:allDates.map(d=>dateSum(usMar,d)||0),backgroundColor:C.usMar,borderRadius:3},
+]);
+
+// CA overview
+mkBar('c-ca-ov-bar',['February','March'],[+(sumArr(caFeb)/1e6).toFixed(2),+(sumArr(caMar)/1e6).toFixed(2)],[C.caFeb,C.caMar]);
+const caDates=[...new Set(caAll.map(r=>r.date))].sort();
+mkGrouped('c-ca-ov-dates', caDates, [
+  {label:'Feb',data:caDates.map(d=>dateSum(caFeb,d)||0),backgroundColor:C.caFeb,borderRadius:3},
+  {label:'Mar',data:caDates.map(d=>dateSum(caMar,d)||0),backgroundColor:C.caMar,borderRadius:3},
+]);
+
+// CA month bars
+mkBar('c-ca-feb', uniqueDates(caFeb), uniqueDates(caFeb).map(d=>dateSum(caFeb,d)), C.caFeb);
+mkBar('c-ca-mar', uniqueDates(caMar), uniqueDates(caMar).map(d=>dateSum(caMar,d)), C.caMar);
+
+// US overview
+mkBar('c-us-ov-bar',['February','March'],[+(sumArr(usFeb)/1e6).toFixed(2),+(sumArr(usMar)/1e6).toFixed(2)],[C.usFeb,C.usMar]);
+const usDates=[...new Set(usAll.map(r=>r.date))].sort();
+mkGrouped('c-us-ov-dates', usDates, [
+  {label:'Feb',data:usDates.map(d=>dateSum(usFeb,d)||0),backgroundColor:C.usFeb,borderRadius:3},
+  {label:'Mar',data:usDates.map(d=>dateSum(usMar,d)||0),backgroundColor:C.usMar,borderRadius:3},
+]);
+
+// US month bars
+mkBar('c-us-feb', uniqueDates(usFeb), uniqueDates(usFeb).map(d=>dateSum(usFeb,d)), C.usFeb);
+mkBar('c-us-mar', uniqueDates(usMar), uniqueDates(usMar).map(d=>dateSum(usMar,d)), C.usMar);
+
+// ── Tables ─────────────────────────────────────────
+function makeGlobalTable(id, arr) {
+  const el=document.getElementById(id); if(!el) return;
+  const total=sumArr(arr);
+  el.innerHTML=
+    `<thead><tr><th>Date</th><th>Entity</th><th>Bank</th><th>Method</th><th class="amt">Amount</th></tr></thead>`+
+    '<tbody>'+arr.map(r=>`<tr>
+      <td>${r.date}</td><td>CT ${r.e}</td>
+      <td><span class="badge ${bankBadge(r.bank)}">${r.bank}</span></td>
+      <td><span class="method-pill">${r.method}</span></td>
+      <td class="amt">${fmtFull(r.amt)}</td>
+    </tr>`).join('')+'</tbody>'+
+    `<tfoot><tr><td colspan="4">Total</td><td class="amt">${fmtFull(total)}</td></tr></tfoot>`;
+}
+function makeTable(id, arr) {
+  const el=document.getElementById(id); if(!el) return;
+  const total=sumArr(arr);
+  el.innerHTML=
+    `<thead><tr><th>Date</th><th>Bank</th><th>Method</th><th class="amt">Amount</th></tr></thead>`+
+    '<tbody>'+arr.map(r=>`<tr>
+      <td>${r.date}</td>
+      <td><span class="badge ${bankBadge(r.bank)}">${r.bank}</span></td>
+      <td><span class="method-pill">${r.method}</span></td>
+      <td class="amt">${fmtFull(r.amt)}</td>
+    </tr>`).join('')+'</tbody>'+
+    `<tfoot><tr><td colspan="3">Total</td><td class="amt">${fmtFull(total)}</td></tr></tfoot>`;
+}
+
+const globalRows=[...rows].sort((a,b)=>a.date.localeCompare(b.date)||a.e.localeCompare(b.e));
+makeGlobalTable('t-global', globalRows);
+makeTable('t-ca-all', caAll);
+makeTable('t-ca-feb', caFeb);
+makeTable('t-ca-mar', caMar);
+makeTable('t-us-all', usAll);
+makeTable('t-us-feb', usFeb);
+makeTable('t-us-mar', usMar);
+
+// ── Navigation ─────────────────────────────────────
+const secondaryDefs = {
   ca: [
-    {id:'ca-month-feb', label:'February 2026', cls:'ca-sub'},
-    {id:'ca-month-mar', label:'March 2026', cls:'ca-sub'},
+    {label:'Overview',      pane:'ca-sub-overview'},
+    {label:'February 2026', pane:'ca-sub-feb'},
+    {label:'March 2026',    pane:'ca-sub-mar'},
   ],
   us: [
-    {id:'us-month-feb', label:'February 2026', cls:'us-sub'},
-    {id:'us-month-mar', label:'March 2026', cls:'us-sub'},
+    {label:'Overview',      pane:'us-sub-overview'},
+    {label:'February 2026', pane:'us-sub-feb'},
+    {label:'March 2026',    pane:'us-sub-mar'},
   ]
 };
 
-let currentMonthSections = {};
-
 function showSecondaryNav(entity) {
-  const nav = document.getElementById('secondary-nav');
-  const inner = document.getElementById('secondary-nav-inner');
-  if (!entity || entity === 'overview') { nav.style.display='none'; return; }
-  nav.style.display='block';
-  inner.innerHTML = '';
-  currentMonthSections = {};
-  secondaryConfig[entity].forEach((cfg, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'secondary-tab' + (i===0?' active '+cfg.cls:'');
-    btn.textContent = cfg.label;
-    btn.dataset.section = cfg.id;
-    btn.dataset.cls = cfg.cls;
-    btn.addEventListener('click', () => {
-      inner.querySelectorAll('.secondary-tab').forEach(t=>t.classList.remove('active','ca-sub','us-sub'));
-      btn.classList.add('active', cfg.cls);
-      secondaryConfig[entity].forEach(c=>{ document.getElementById(c.id).classList.remove('active'); });
-      document.getElementById(cfg.id).classList.add('active');
+  const nav=document.getElementById('sec-nav');
+  const inner=document.getElementById('sec-nav-inner');
+  if (!entity) { nav.classList.remove('visible'); return; }
+  nav.classList.add('visible');
+  inner.innerHTML='';
+  secondaryDefs[entity].forEach((def,i)=>{
+    const btn=document.createElement('button');
+    btn.className='secondary-tab'+(entity==='ca'?' ca-style':'')+(i===0?' active':'');
+    btn.textContent=def.label;
+    btn.addEventListener('click',()=>{
+      inner.querySelectorAll('.secondary-tab').forEach(t=>t.classList.remove('active'));
+      btn.classList.add('active');
+      secondaryDefs[entity].forEach(d=>document.getElementById(d.pane).classList.remove('active'));
+      document.getElementById(def.pane).classList.add('active');
     });
     inner.appendChild(btn);
-    currentMonthSections[cfg.id] = document.getElementById(cfg.id);
   });
 }
 
-// Primary tab nav
-document.querySelectorAll('.primary-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
+document.querySelectorAll('.primary-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
     document.querySelectorAll('.primary-tab').forEach(t=>t.classList.remove('active'));
     document.querySelectorAll('.primary-pane').forEach(p=>p.classList.remove('active'));
     tab.classList.add('active');
-    const p = tab.dataset.primary;
+    const p=tab.dataset.primary;
     document.getElementById('primary-'+p).classList.add('active');
-    showSecondaryNav(p);
-    // Reset month sections to first
-    if (p !== 'overview') {
-      secondaryConfig[p].forEach((cfg,i)=>{
-        document.getElementById(cfg.id).classList.toggle('active', i===0);
-      });
+    if (p==='global') {
+      showSecondaryNav(null);
+    } else {
+      showSecondaryNav(p);
+      secondaryDefs[p].forEach((d,i)=>document.getElementById(d.pane).classList.toggle('active',i===0));
     }
   });
 });
