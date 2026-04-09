@@ -7,117 +7,98 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
   :root {
-    --sg-navy:    #0F5299;
-    --sg-blue:    #0195D6;
-    --sg-teal:    #4DB1B3;
-    --sg-teal-dk: #2a8a8c;
-    --sg-navy-lt: #e8f0f9;
-    --sg-gray-50: #f7f8fa;
-    --sg-gray-100:#eef0f3;
-    --sg-gray-200:#d8dce3;
-    --sg-gray-600:#6b7280;
-    --sg-gray-800:#1f2937;
-    --white: #ffffff;
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --shadow-sm: 0 1px 3px rgba(15,82,153,0.08);
+    --sg-navy:#0F5299;--sg-blue:#0195D6;--sg-teal:#4DB1B3;--sg-teal-dk:#2a8a8c;
+    --sg-navy-lt:#e8f0f9;--sg-gray-50:#f7f8fa;--sg-gray-100:#eef0f3;
+    --sg-gray-200:#d8dce3;--sg-gray-600:#6b7280;--sg-gray-800:#1f2937;
+    --white:#ffffff;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;
+    --shadow-sm:0 1px 3px rgba(15,82,153,0.08);
   }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--sg-gray-50); color: var(--sg-gray-800); min-height: 100vh; }
-
-  header { background: var(--sg-navy); border-bottom: 4px solid var(--sg-blue); }
-  .header-inner { max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand-badge { width: 44px; height: 44px; background: var(--sg-blue); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -1px; flex-shrink: 0; }
-  .brand-text h1 { font-size: 18px; font-weight: 700; color: #fff; }
-  .brand-text p { font-size: 12px; color: var(--sg-teal); margin-top: 2px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
-  .header-meta { font-size: 12px; color: rgba(255,255,255,0.6); text-align: right; line-height: 1.6; }
-  .header-meta strong { color: rgba(255,255,255,0.9); }
-
-  .primary-nav { background: #fff; border-bottom: 1px solid var(--sg-gray-200); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 20; }
-  .primary-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; overflow-x: auto; }
-  .primary-tab { padding: 14px 24px; font-size: 12px; font-weight: 700; color: var(--sg-gray-600); background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s; letter-spacing: 0.03em; text-transform: uppercase; }
-  .primary-tab:hover { color: var(--sg-navy); }
-  .primary-tab.active { color: var(--sg-navy); border-bottom-color: var(--sg-blue); }
-  .primary-tab.tab-ca.active { color: var(--sg-teal-dk); border-bottom-color: var(--sg-teal); }
-
-  .secondary-nav { background: var(--sg-gray-50); border-bottom: 1px solid var(--sg-gray-200); display: none; }
-  .secondary-nav.visible { display: block; }
-  .secondary-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; overflow-x: auto; }
-  .secondary-tab { padding: 10px 20px; font-size: 13px; font-weight: 600; color: var(--sg-gray-600); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s; }
-  .secondary-tab:hover { color: var(--sg-navy); }
-  .secondary-tab.active { color: var(--sg-navy); border-bottom-color: var(--sg-navy); }
-  .secondary-tab.ca-style.active { color: var(--sg-teal-dk); border-bottom-color: var(--sg-teal); }
-
-  main { max-width: 1200px; margin: 0 auto; padding: 32px; }
-
-  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sg-blue); margin-bottom: 12px; margin-top: 28px; display: flex; align-items: center; gap: 8px; }
-  .section-label:first-child { margin-top: 0; }
-  .section-label.teal { color: var(--sg-teal-dk); }
-  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--sg-gray-200); }
-
-  .metrics { display: grid; gap: 14px; margin-bottom: 24px; }
-  .metrics-4 { grid-template-columns: repeat(4,1fr); }
-  .metrics-3 { grid-template-columns: repeat(3,1fr); }
-  .metric-card { background: #fff; border: 1px solid var(--sg-gray-200); border-radius: var(--radius-md); padding: 18px 20px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
-  .metric-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent, var(--sg-navy)); }
-  .metric-card .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sg-gray-600); margin-bottom: 8px; }
-  .metric-card .value { font-size: 26px; font-weight: 700; color: var(--sg-navy); line-height: 1; }
-  .metric-card .value.teal { color: var(--sg-teal-dk); }
-  .metric-card .sub { font-size: 11px; color: var(--sg-gray-600); margin-top: 6px; }
-
-  .chart-card { background: #fff; border: 1px solid var(--sg-gray-200); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 14px; }
-  .chart-title { font-size: 13px; font-weight: 700; color: var(--sg-navy); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-  .chart-title .bar { width: 4px; height: 16px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
-  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-
-  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
-  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--sg-gray-600); }
-  .legend-swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
-
-  .table-card { background: #fff; border: 1px solid var(--sg-gray-200); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  thead tr { background: var(--sg-navy); }
-  thead th { padding: 12px 16px; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
-  thead th.amt { text-align: right; }
-  tbody tr { border-bottom: 1px solid var(--sg-gray-100); transition: background .1s; }
-  tbody tr:last-child { border-bottom: none; }
-  tbody tr:hover { background: var(--sg-gray-50); }
-  tbody td { padding: 11px 16px; color: var(--sg-gray-800); }
-  tbody td.amt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--sg-navy); }
-  tfoot tr { background: var(--sg-navy-lt); border-top: 2px solid var(--sg-navy); }
-  tfoot td { padding: 12px 16px; font-weight: 700; color: var(--sg-navy); font-size: 13px; }
-  tfoot td.amt { text-align: right; font-variant-numeric: tabular-nums; }
-
-  .table-teal thead tr { background: var(--sg-teal-dk); }
-  .table-teal tfoot tr { background: #e7f7f7; border-top-color: var(--sg-teal-dk); }
-  .table-teal tfoot td { color: var(--sg-teal-dk); }
-  .table-teal tbody td.amt { color: var(--sg-teal-dk); }
-
-  .badge { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; }
-  .badge-jpm { background: #e8f0f9; color: #0F5299; }
-  .badge-boa { background: #e0f4fc; color: #0195D6; }
-  .badge-bnpp { background: #e7f7f7; color: #2a8a8c; }
-  .method-pill { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; background: var(--sg-gray-100); color: var(--sg-gray-600); }
-
-  .primary-pane { display: none; }
-  .primary-pane.active { display: block; }
-  .sub-pane { display: none; }
-  .sub-pane.active { display: block; }
-
-  @media (max-width: 768px) {
-    main { padding: 16px; }
-    .header-inner { padding: 16px; }
-    .metrics-4 { grid-template-columns: repeat(2,1fr); }
-    .metrics-3 { grid-template-columns: repeat(2,1fr); }
-    .chart-grid { grid-template-columns: 1fr; }
-    .metric-card .value { font-size: 20px; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--sg-gray-50);color:var(--sg-gray-800);min-height:100vh;}
+  header{background:var(--sg-navy);border-bottom:4px solid var(--sg-blue);}
+  .header-inner{max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brand-badge{width:44px;height:44px;background:var(--sg-blue);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;letter-spacing:-1px;flex-shrink:0;}
+  .brand-text h1{font-size:18px;font-weight:700;color:#fff;}
+  .brand-text p{font-size:12px;color:var(--sg-teal);margin-top:2px;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;}
+  .header-meta{font-size:12px;color:rgba(255,255,255,0.6);text-align:right;line-height:1.6;}
+  .header-meta strong{color:rgba(255,255,255,0.9);}
+  .primary-nav{background:#fff;border-bottom:1px solid var(--sg-gray-200);box-shadow:var(--shadow-sm);position:sticky;top:0;z-index:20;}
+  .primary-nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;overflow-x:auto;}
+  .primary-tab{padding:14px 24px;font-size:12px;font-weight:700;color:var(--sg-gray-600);background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s;letter-spacing:0.03em;text-transform:uppercase;}
+  .primary-tab:hover{color:var(--sg-navy);}
+  .primary-tab.active{color:var(--sg-navy);border-bottom-color:var(--sg-blue);}
+  .primary-tab.tab-ca.active{color:var(--sg-teal-dk);border-bottom-color:var(--sg-teal);}
+  .secondary-nav{background:var(--sg-gray-50);border-bottom:1px solid var(--sg-gray-200);display:none;}
+  .secondary-nav.visible{display:block;}
+  .secondary-nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;overflow-x:auto;}
+  .secondary-tab{padding:10px 20px;font-size:13px;font-weight:600;color:var(--sg-gray-600);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s;}
+  .secondary-tab:hover{color:var(--sg-navy);}
+  .secondary-tab.active{color:var(--sg-navy);border-bottom-color:var(--sg-navy);}
+  .secondary-tab.ca-style.active{color:var(--sg-teal-dk);border-bottom-color:var(--sg-teal);}
+  main{max-width:1200px;margin:0 auto;padding:32px;}
+  .section-label{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--sg-blue);margin-bottom:12px;margin-top:28px;display:flex;align-items:center;gap:8px;}
+  .section-label:first-child{margin-top:0;}
+  .section-label.teal{color:var(--sg-teal-dk);}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--sg-gray-200);}
+  .metrics{display:grid;gap:14px;margin-bottom:24px;}
+  .metrics-4{grid-template-columns:repeat(4,1fr);}
+  .metrics-3{grid-template-columns:repeat(3,1fr);}
+  .metric-card{background:#fff;border:1px solid var(--sg-gray-200);border-radius:var(--radius-md);padding:18px 20px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;}
+  .metric-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,var(--sg-navy));}
+  .metric-card .label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--sg-gray-600);margin-bottom:8px;}
+  .metric-card .value{font-size:26px;font-weight:700;color:var(--sg-navy);line-height:1;}
+  .metric-card .value.teal{color:var(--sg-teal-dk);}
+  .metric-card .sub{font-size:11px;color:var(--sg-gray-600);margin-top:6px;}
+  .chart-card{background:#fff;border:1px solid var(--sg-gray-200);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-sm);margin-bottom:14px;}
+  .chart-title{font-size:13px;font-weight:700;color:var(--sg-navy);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+  .chart-title .bar{width:4px;height:16px;border-radius:2px;display:inline-block;flex-shrink:0;}
+  .chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--sg-gray-600);}
+  .legend-swatch{width:12px;height:12px;border-radius:3px;flex-shrink:0;}
+  .table-card{background:#fff;border:1px solid var(--sg-gray-200);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  /* Expandable rows */
+  tr.group-row{cursor:pointer;transition:background .12s;}
+  tr.group-row:hover{background:#f0f6fd;}
+  tr.group-row td{padding:12px 16px;font-weight:600;border-bottom:1px solid var(--sg-gray-200);color:var(--sg-navy);vertical-align:middle;}
+  tr.group-row td.amt{text-align:right;font-variant-numeric:tabular-nums;}
+  .group-date-cell{display:flex;align-items:center;gap:0;}
+  .chevron{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;font-size:10px;border-radius:50%;background:var(--sg-gray-100);color:var(--sg-gray-600);margin-right:8px;transition:transform .2s;flex-shrink:0;}
+  tr.group-row.open .chevron{transform:rotate(90deg);}
+  tr.detail-row{display:none;background:var(--sg-gray-50);}
+  tr.detail-row.visible{display:table-row;}
+  tr.detail-row td{padding:8px 16px 8px 48px;font-size:12px;color:var(--sg-gray-800);border-bottom:1px solid var(--sg-gray-100);}
+  tr.detail-row td.amt{text-align:right;font-variant-numeric:tabular-nums;color:var(--sg-gray-800);font-weight:500;padding-right:16px;}
+  tr.detail-row:last-of-type td{border-bottom:none;}
+  thead tr{background:var(--sg-navy);}
+  thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.85);}
+  thead th.amt{text-align:right;}
+  tfoot td{padding:12px 16px;font-weight:700;color:var(--sg-navy);font-size:13px;}
+  tfoot td.amt{text-align:right;font-variant-numeric:tabular-nums;}
+  .run-name{font-size:12px;color:#374151;margin-left:6px;}
+  .badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+  .badge-jpm{background:#e8f0f9;color:#0F5299;}
+  .badge-boa{background:#e0f4fc;color:#0195D6;}
+  .badge-bnpp{background:#e7f7f7;color:#2a8a8c;}
+  .method-pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;background:var(--sg-gray-100);color:var(--sg-gray-600);}
+  .run-count{display:inline-block;background:var(--sg-gray-100);color:var(--sg-gray-600);font-size:11px;font-weight:600;padding:2px 7px;border-radius:20px;margin-left:8px;}
+  .primary-pane{display:none;}
+  .primary-pane.active{display:block;}
+  .sub-pane{display:none;}
+  .sub-pane.active{display:block;}
+  .note{font-size:12px;color:var(--sg-gray-600);margin-bottom:16px;font-style:italic;}
+  @media(max-width:768px){
+    main{padding:16px;}.header-inner{padding:16px;}
+    .metrics-4{grid-template-columns:repeat(2,1fr);}
+    .metrics-3{grid-template-columns:repeat(2,1fr);}
+    .chart-grid{grid-template-columns:1fr;}
+    .metric-card .value{font-size:20px;}
   }
 </style>
 </head>
 <body>
-
 <header>
   <div class="header-inner">
     <div class="brand">
@@ -127,13 +108,9 @@
         <p>Saint-Gobain &middot; February &amp; March 2026</p>
       </div>
     </div>
-    <div class="header-meta">
-      <strong>Source:</strong> PayPro Export<br>
-      Entities: CT CA &bull; CT US
-    </div>
+    <div class="header-meta"><strong>Source:</strong> PayPro Export<br>Entities: CT CA &bull; CT US</div>
   </div>
 </header>
-
 <nav class="primary-nav">
   <div class="primary-nav-inner">
     <button class="primary-tab active" data-primary="global">Overview</button>
@@ -141,39 +118,19 @@
     <button class="primary-tab tab-us" data-primary="us">CertainTeed US</button>
   </div>
 </nav>
-
-<div class="secondary-nav" id="sec-nav">
-  <div class="secondary-nav-inner" id="sec-nav-inner"></div>
-</div>
-
+<div class="secondary-nav" id="sec-nav"><div class="secondary-nav-inner" id="sec-nav-inner"></div></div>
 <main>
 
-  <!-- ══════════ GLOBAL OVERVIEW ══════════ -->
+  <!-- GLOBAL -->
   <div id="primary-global" class="primary-pane active">
+    <p class="note">Dates reflect the payment run created date.</p>
     <div class="section-label">Summary totals</div>
     <div class="metrics metrics-4">
-      <div class="metric-card" style="--accent:#4DB1B3">
-        <div class="label">CT CA — February</div>
-        <div class="value teal" id="g-ca-feb"></div>
-        <div class="sub">BoA + BNPP</div>
-      </div>
-      <div class="metric-card" style="--accent:#2a8a8c">
-        <div class="label">CT CA — March</div>
-        <div class="value teal" id="g-ca-mar"></div>
-        <div class="sub">BoA + BNPP</div>
-      </div>
-      <div class="metric-card" style="--accent:#0195D6">
-        <div class="label">CT US — February</div>
-        <div class="value" id="g-us-feb"></div>
-        <div class="sub">JPM + BNPP</div>
-      </div>
-      <div class="metric-card" style="--accent:#0F5299">
-        <div class="label">CT US — March</div>
-        <div class="value" id="g-us-mar"></div>
-        <div class="sub">JPM + BNPP</div>
-      </div>
+      <div class="metric-card" style="--accent:#4DB1B3"><div class="label">CT CA — February</div><div class="value teal" id="g-ca-feb"></div><div class="sub">BoA + BNPP</div></div>
+      <div class="metric-card" style="--accent:#2a8a8c"><div class="label">CT CA — March</div><div class="value teal" id="g-ca-mar"></div><div class="sub">BoA + BNPP</div></div>
+      <div class="metric-card" style="--accent:#0195D6"><div class="label">CT US — February</div><div class="value" id="g-us-feb"></div><div class="sub">JPM + BNPP</div></div>
+      <div class="metric-card" style="--accent:#0F5299"><div class="label">CT US — March</div><div class="value" id="g-us-mar"></div><div class="sub">JPM + BNPP</div></div>
     </div>
-
     <div class="section-label">Totals by entity &amp; month</div>
     <div class="chart-card">
       <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Payment run totals</div>
@@ -183,460 +140,430 @@
         <div class="legend-item"><div class="legend-swatch" style="background:#0195D6"></div>CT US — Feb</div>
         <div class="legend-item"><div class="legend-swatch" style="background:#0F5299"></div>CT US — Mar</div>
       </div>
-      <div style="position:relative;height:260px">
-        <canvas id="c-global-totals" role="img" aria-label="Bar chart of payment run totals for all entity/month combinations."></canvas>
-      </div>
+      <div style="position:relative;height:260px"><canvas id="c-global-totals" role="img" aria-label="Bar chart of payment run totals."></canvas></div>
     </div>
-
-    <div class="section-label">All payment runs by exact date</div>
+    <div class="section-label">All payment runs by created date</div>
     <div class="chart-card">
-      <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Run amounts by date — all entities</div>
+      <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Run amounts by created date — all entities</div>
       <div class="legend">
         <div class="legend-item"><div class="legend-swatch" style="background:#4DB1B3"></div>CT CA — Feb</div>
         <div class="legend-item"><div class="legend-swatch" style="background:#2a8a8c"></div>CT CA — Mar</div>
         <div class="legend-item"><div class="legend-swatch" style="background:#0195D6"></div>CT US — Feb</div>
         <div class="legend-item"><div class="legend-swatch" style="background:#0F5299"></div>CT US — Mar</div>
       </div>
-      <div style="position:relative;height:300px">
-        <canvas id="c-global-dates" role="img" aria-label="Grouped bar chart of all payment runs by exact date."></canvas>
-      </div>
+      <div style="position:relative;height:300px"><canvas id="c-global-dates" role="img" aria-label="Grouped bar chart of all payment runs by created date."></canvas></div>
     </div>
-
-    <div class="section-label">All payment runs — detail</div>
-    <div class="table-card"><table id="t-global"></table></div>
+    <div class="section-label">All payment runs — click a date to expand</div>
+    <div class="table-card" id="tc-global"></div>
   </div>
 
-  <!-- ══════════ CT CA ══════════ -->
+  <!-- CT CA -->
   <div id="primary-ca" class="primary-pane">
-
-    <!-- CA › Overview -->
     <div id="ca-sub-overview" class="sub-pane active">
+      <p class="note">Dates reflect the payment run created date.</p>
       <div class="section-label teal">CertainTeed CA — overview</div>
       <div class="metrics metrics-3">
-        <div class="metric-card" style="--accent:#4DB1B3">
-          <div class="label">February total</div>
-          <div class="value teal" id="ca-ov-feb"></div>
-          <div class="sub">BoA + BNPP</div>
-        </div>
-        <div class="metric-card" style="--accent:#2a8a8c">
-          <div class="label">March total</div>
-          <div class="value teal" id="ca-ov-mar"></div>
-          <div class="sub">BoA + BNPP</div>
-        </div>
-        <div class="metric-card" style="--accent:#0F5299">
-          <div class="label">Feb + Mar combined</div>
-          <div class="value" id="ca-ov-combined"></div>
-        </div>
+        <div class="metric-card" style="--accent:#4DB1B3"><div class="label">February total</div><div class="value teal" id="ca-ov-feb"></div><div class="sub">BoA + BNPP</div></div>
+        <div class="metric-card" style="--accent:#2a8a8c"><div class="label">March total</div><div class="value teal" id="ca-ov-mar"></div><div class="sub">BoA + BNPP</div></div>
+        <div class="metric-card" style="--accent:#0F5299"><div class="label">Feb + Mar combined</div><div class="value" id="ca-ov-combined"></div></div>
       </div>
       <div class="chart-grid">
         <div class="chart-card">
           <div class="chart-title"><span class="bar" style="background:#4DB1B3"></span>Feb vs March total</div>
-          <div style="position:relative;height:200px">
-            <canvas id="c-ca-ov-bar" role="img" aria-label="Bar chart comparing CT CA Feb and March totals."></canvas>
-          </div>
+          <div style="position:relative;height:200px"><canvas id="c-ca-ov-bar" role="img" aria-label="CT CA Feb vs Mar."></canvas></div>
         </div>
         <div class="chart-card">
-          <div class="chart-title"><span class="bar" style="background:#4DB1B3"></span>Run amounts by date — both months</div>
-          <div class="legend">
-            <div class="legend-item"><div class="legend-swatch" style="background:#4DB1B3"></div>February</div>
-            <div class="legend-item"><div class="legend-swatch" style="background:#2a8a8c"></div>March</div>
-          </div>
-          <div style="position:relative;height:165px">
-            <canvas id="c-ca-ov-dates" role="img" aria-label="Grouped bar chart of CT CA runs by date for both months."></canvas>
-          </div>
+          <div class="chart-title"><span class="bar" style="background:#4DB1B3"></span>Run amounts by created date</div>
+          <div class="legend"><div class="legend-item"><div class="legend-swatch" style="background:#4DB1B3"></div>February</div><div class="legend-item"><div class="legend-swatch" style="background:#2a8a8c"></div>March</div></div>
+          <div style="position:relative;height:165px"><canvas id="c-ca-ov-dates" role="img" aria-label="CT CA runs by created date."></canvas></div>
         </div>
       </div>
-      <div class="section-label teal">All CT CA payment runs</div>
-      <div class="table-card table-teal"><table id="t-ca-all"></table></div>
+      <div class="section-label teal">All CT CA payment runs — click a date to expand</div>
+      <div class="table-card" id="tc-ca-all"></div>
     </div>
-
-    <!-- CA › February -->
     <div id="ca-sub-feb" class="sub-pane">
       <div class="section-label teal">CertainTeed CA — February 2026</div>
       <div class="metrics metrics-3">
-        <div class="metric-card" style="--accent:#4DB1B3">
-          <div class="label">Total</div>
-          <div class="value teal" id="ca-feb-total"></div>
-        </div>
-        <div class="metric-card" style="--accent:#4DB1B3">
-          <div class="label">Payment run dates</div>
-          <div class="value teal" id="ca-feb-runs"></div>
-        </div>
-        <div class="metric-card" style="--accent:#4DB1B3">
-          <div class="label">Banks</div>
-          <div class="value teal" style="font-size:16px;padding-top:4px">BoA + BNPP</div>
-        </div>
+        <div class="metric-card" style="--accent:#4DB1B3"><div class="label">Total</div><div class="value teal" id="ca-feb-total"></div></div>
+        <div class="metric-card" style="--accent:#4DB1B3"><div class="label">Created dates</div><div class="value teal" id="ca-feb-runs"></div></div>
+        <div class="metric-card" style="--accent:#4DB1B3"><div class="label">Banks</div><div class="value teal" style="font-size:16px;padding-top:4px">BoA + BNPP</div></div>
       </div>
       <div class="chart-card">
-        <div class="chart-title"><span class="bar" style="background:#4DB1B3"></span>Amount by payment run date</div>
-        <div style="position:relative;height:230px">
-          <canvas id="c-ca-feb" role="img" aria-label="Bar chart of CT CA February payment runs by date."></canvas>
-        </div>
+        <div class="chart-title"><span class="bar" style="background:#4DB1B3"></span>Amount by created date</div>
+        <div style="position:relative;height:230px"><canvas id="c-ca-feb" role="img" aria-label="CT CA Feb runs by created date."></canvas></div>
       </div>
-      <div class="section-label teal">Run detail</div>
-      <div class="table-card table-teal"><table id="t-ca-feb"></table></div>
+      <div class="section-label teal">Run detail — click a date to expand</div>
+      <div class="table-card" id="tc-ca-feb"></div>
     </div>
-
-    <!-- CA › March -->
     <div id="ca-sub-mar" class="sub-pane">
       <div class="section-label teal">CertainTeed CA — March 2026</div>
       <div class="metrics metrics-3">
-        <div class="metric-card" style="--accent:#2a8a8c">
-          <div class="label">Total</div>
-          <div class="value teal" id="ca-mar-total"></div>
-        </div>
-        <div class="metric-card" style="--accent:#2a8a8c">
-          <div class="label">Payment run dates</div>
-          <div class="value teal" id="ca-mar-runs"></div>
-        </div>
-        <div class="metric-card" style="--accent:#2a8a8c">
-          <div class="label">Banks</div>
-          <div class="value teal" style="font-size:16px;padding-top:4px">BoA + BNPP</div>
-        </div>
+        <div class="metric-card" style="--accent:#2a8a8c"><div class="label">Total</div><div class="value teal" id="ca-mar-total"></div></div>
+        <div class="metric-card" style="--accent:#2a8a8c"><div class="label">Created dates</div><div class="value teal" id="ca-mar-runs"></div></div>
+        <div class="metric-card" style="--accent:#2a8a8c"><div class="label">Banks</div><div class="value teal" style="font-size:16px;padding-top:4px">BoA + BNPP</div></div>
       </div>
       <div class="chart-card">
-        <div class="chart-title"><span class="bar" style="background:#2a8a8c"></span>Amount by payment run date</div>
-        <div style="position:relative;height:230px">
-          <canvas id="c-ca-mar" role="img" aria-label="Bar chart of CT CA March payment runs by date."></canvas>
-        </div>
+        <div class="chart-title"><span class="bar" style="background:#2a8a8c"></span>Amount by created date</div>
+        <div style="position:relative;height:230px"><canvas id="c-ca-mar" role="img" aria-label="CT CA Mar runs by created date."></canvas></div>
       </div>
-      <div class="section-label teal">Run detail</div>
-      <div class="table-card table-teal"><table id="t-ca-mar"></table></div>
+      <div class="section-label teal">Run detail — click a date to expand</div>
+      <div class="table-card" id="tc-ca-mar"></div>
     </div>
-
   </div>
 
-  <!-- ══════════ CT US ══════════ -->
+  <!-- CT US -->
   <div id="primary-us" class="primary-pane">
-
-    <!-- US › Overview -->
     <div id="us-sub-overview" class="sub-pane active">
+      <p class="note">Dates reflect the payment run created date.</p>
       <div class="section-label">CertainTeed US — overview</div>
       <div class="metrics metrics-3">
-        <div class="metric-card" style="--accent:#0195D6">
-          <div class="label">February total</div>
-          <div class="value" id="us-ov-feb"></div>
-          <div class="sub">JPM + BNPP</div>
-        </div>
-        <div class="metric-card" style="--accent:#0F5299">
-          <div class="label">March total</div>
-          <div class="value" id="us-ov-mar"></div>
-          <div class="sub">JPM + BNPP</div>
-        </div>
-        <div class="metric-card" style="--accent:#0F5299">
-          <div class="label">Feb + Mar combined</div>
-          <div class="value" id="us-ov-combined"></div>
-        </div>
+        <div class="metric-card" style="--accent:#0195D6"><div class="label">February total</div><div class="value" id="us-ov-feb"></div><div class="sub">JPM + BNPP</div></div>
+        <div class="metric-card" style="--accent:#0F5299"><div class="label">March total</div><div class="value" id="us-ov-mar"></div><div class="sub">JPM + BNPP</div></div>
+        <div class="metric-card" style="--accent:#0F5299"><div class="label">Feb + Mar combined</div><div class="value" id="us-ov-combined"></div></div>
       </div>
       <div class="chart-grid">
         <div class="chart-card">
           <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Feb vs March total</div>
-          <div style="position:relative;height:200px">
-            <canvas id="c-us-ov-bar" role="img" aria-label="Bar chart comparing CT US Feb and March totals."></canvas>
-          </div>
+          <div style="position:relative;height:200px"><canvas id="c-us-ov-bar" role="img" aria-label="CT US Feb vs Mar."></canvas></div>
         </div>
         <div class="chart-card">
-          <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Run amounts by date — both months</div>
-          <div class="legend">
-            <div class="legend-item"><div class="legend-swatch" style="background:#0195D6"></div>February</div>
-            <div class="legend-item"><div class="legend-swatch" style="background:#0F5299"></div>March</div>
-          </div>
-          <div style="position:relative;height:165px">
-            <canvas id="c-us-ov-dates" role="img" aria-label="Grouped bar chart of CT US runs by date for both months."></canvas>
-          </div>
+          <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Run amounts by created date</div>
+          <div class="legend"><div class="legend-item"><div class="legend-swatch" style="background:#0195D6"></div>February</div><div class="legend-item"><div class="legend-swatch" style="background:#0F5299"></div>March</div></div>
+          <div style="position:relative;height:165px"><canvas id="c-us-ov-dates" role="img" aria-label="CT US runs by created date."></canvas></div>
         </div>
       </div>
-      <div class="section-label">All CT US payment runs</div>
-      <div class="table-card"><table id="t-us-all"></table></div>
+      <div class="section-label">All CT US payment runs — click a date to expand</div>
+      <div class="table-card" id="tc-us-all"></div>
     </div>
-
-    <!-- US › February -->
     <div id="us-sub-feb" class="sub-pane">
       <div class="section-label">CertainTeed US — February 2026</div>
       <div class="metrics metrics-3">
-        <div class="metric-card" style="--accent:#0195D6">
-          <div class="label">Total</div>
-          <div class="value" id="us-feb-total"></div>
-        </div>
-        <div class="metric-card" style="--accent:#0195D6">
-          <div class="label">Payment run dates</div>
-          <div class="value" id="us-feb-runs"></div>
-        </div>
-        <div class="metric-card" style="--accent:#0195D6">
-          <div class="label">Banks</div>
-          <div class="value" style="font-size:16px;padding-top:4px">JPM + BNPP</div>
-        </div>
+        <div class="metric-card" style="--accent:#0195D6"><div class="label">Total</div><div class="value" id="us-feb-total"></div></div>
+        <div class="metric-card" style="--accent:#0195D6"><div class="label">Created dates</div><div class="value" id="us-feb-runs"></div></div>
+        <div class="metric-card" style="--accent:#0195D6"><div class="label">Banks</div><div class="value" style="font-size:16px;padding-top:4px">JPM + BNPP</div></div>
       </div>
       <div class="chart-card">
-        <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Amount by payment run date</div>
-        <div style="position:relative;height:230px">
-          <canvas id="c-us-feb" role="img" aria-label="Bar chart of CT US February payment runs by date."></canvas>
-        </div>
+        <div class="chart-title"><span class="bar" style="background:#0195D6"></span>Amount by created date</div>
+        <div style="position:relative;height:230px"><canvas id="c-us-feb" role="img" aria-label="CT US Feb runs by created date."></canvas></div>
       </div>
-      <div class="section-label">Run detail</div>
-      <div class="table-card"><table id="t-us-feb"></table></div>
+      <div class="section-label">Run detail — click a date to expand</div>
+      <div class="table-card" id="tc-us-feb"></div>
     </div>
-
-    <!-- US › March -->
     <div id="us-sub-mar" class="sub-pane">
       <div class="section-label">CertainTeed US — March 2026</div>
       <div class="metrics metrics-3">
-        <div class="metric-card" style="--accent:#0F5299">
-          <div class="label">Total</div>
-          <div class="value" id="us-mar-total"></div>
-        </div>
-        <div class="metric-card" style="--accent:#0F5299">
-          <div class="label">Payment run dates</div>
-          <div class="value" id="us-mar-runs"></div>
-        </div>
-        <div class="metric-card" style="--accent:#0F5299">
-          <div class="label">Banks</div>
-          <div class="value" style="font-size:16px;padding-top:4px">JPM + BNPP</div>
-        </div>
+        <div class="metric-card" style="--accent:#0F5299"><div class="label">Total</div><div class="value" id="us-mar-total"></div></div>
+        <div class="metric-card" style="--accent:#0F5299"><div class="label">Created dates</div><div class="value" id="us-mar-runs"></div></div>
+        <div class="metric-card" style="--accent:#0F5299"><div class="label">Banks</div><div class="value" style="font-size:16px;padding-top:4px">JPM + BNPP</div></div>
       </div>
       <div class="chart-card">
-        <div class="chart-title"><span class="bar" style="background:#0F5299"></span>Amount by payment run date</div>
-        <div style="position:relative;height:230px">
-          <canvas id="c-us-mar" role="img" aria-label="Bar chart of CT US March payment runs by date."></canvas>
-        </div>
+        <div class="chart-title"><span class="bar" style="background:#0F5299"></span>Amount by created date</div>
+        <div style="position:relative;height:230px"><canvas id="c-us-mar" role="img" aria-label="CT US Mar runs by created date."></canvas></div>
       </div>
-      <div class="section-label">Run detail</div>
-      <div class="table-card"><table id="t-us-mar"></table></div>
+      <div class="section-label">Run detail — click a date to expand</div>
+      <div class="table-card" id="tc-us-mar"></div>
     </div>
-
   </div>
 </main>
-
 <script>
-const rows = [
-  {e:"CA",m:"Feb",date:"Feb 02",bank:"BNPP",method:"Wire",amt:2110955.33},
-  {e:"CA",m:"Feb",date:"Feb 02",bank:"BoA",method:"ACH/EFT",amt:20823421.30},
-  {e:"CA",m:"Feb",date:"Feb 02",bank:"BoA",method:"Check",amt:660636.95},
-  {e:"CA",m:"Feb",date:"Feb 06",bank:"BoA",method:"ACH/EFT",amt:32983291.88},
-  {e:"CA",m:"Feb",date:"Feb 06",bank:"BoA",method:"Check",amt:1104541.90},
-  {e:"CA",m:"Feb",date:"Feb 09",bank:"BNPP",method:"Wire",amt:5606518.80},
-  {e:"CA",m:"Feb",date:"Feb 13",bank:"BoA",method:"ACH/EFT",amt:11750831.45},
-  {e:"CA",m:"Feb",date:"Feb 13",bank:"BoA",method:"Check",amt:829416.67},
-  {e:"CA",m:"Feb",date:"Feb 13",bank:"BoA",method:"Check",amt:528024.24},
-  {e:"CA",m:"Feb",date:"Feb 16",bank:"BNPP",method:"Wire",amt:479709.90},
-  {e:"CA",m:"Feb",date:"Feb 20",bank:"BoA",method:"ACH/EFT",amt:10516493.87},
-  {e:"CA",m:"Feb",date:"Feb 20",bank:"BoA",method:"Check",amt:754994.09},
-  {e:"CA",m:"Feb",date:"Feb 23",bank:"BNPP",method:"Wire",amt:329416.18},
-  {e:"CA",m:"Feb",date:"Feb 27",bank:"BoA",method:"ACH/EFT",amt:30950.07},
-  {e:"CA",m:"Feb",date:"Feb 27",bank:"BoA",method:"Check",amt:40000.00},
-  {e:"US",m:"Feb",date:"Feb 02",bank:"BNPP",method:"Wire",amt:463306.51},
-  {e:"US",m:"Feb",date:"Feb 05",bank:"JPM",method:"ACH/EFT",amt:40972537.12},
-  {e:"US",m:"Feb",date:"Feb 05",bank:"JPM",method:"Check",amt:7270704.93},
-  {e:"US",m:"Feb",date:"Feb 05",bank:"JPM",method:"Wire",amt:326262.97},
-  {e:"US",m:"Feb",date:"Feb 09",bank:"BNPP",method:"Wire",amt:1304749.94},
-  {e:"US",m:"Feb",date:"Feb 12",bank:"JPM",method:"ACH/EFT",amt:122682316.97},
-  {e:"US",m:"Feb",date:"Feb 12",bank:"JPM",method:"Check",amt:7690170.65},
-  {e:"US",m:"Feb",date:"Feb 12",bank:"JPM",method:"Wire",amt:1840088.80},
-  {e:"US",m:"Feb",date:"Feb 16",bank:"BNPP",method:"Wire",amt:549075.96},
-  {e:"US",m:"Feb",date:"Feb 19",bank:"JPM",method:"ACH/EFT",amt:54065707.57},
-  {e:"US",m:"Feb",date:"Feb 19",bank:"JPM",method:"Check",amt:6401392.77},
-  {e:"US",m:"Feb",date:"Feb 19",bank:"JPM",method:"Wire",amt:597161.36},
-  {e:"US",m:"Feb",date:"Feb 23",bank:"BNPP",method:"Wire",amt:196086.90},
-  {e:"US",m:"Feb",date:"Feb 26",bank:"JPM",method:"ACH/EFT",amt:51140802.57},
-  {e:"US",m:"Feb",date:"Feb 26",bank:"JPM",method:"Check",amt:4386343.92},
-  {e:"US",m:"Feb",date:"Feb 26",bank:"JPM",method:"Wire",amt:582912.93},
-  {e:"CA",m:"Mar",date:"Mar 02",bank:"BNPP",method:"Wire",amt:218830.45},
-  {e:"CA",m:"Mar",date:"Mar 02",bank:"BoA",method:"ACH/EFT",amt:12851543.26},
-  {e:"CA",m:"Mar",date:"Mar 02",bank:"BoA",method:"Check",amt:1868329.02},
-  {e:"CA",m:"Mar",date:"Mar 06",bank:"BoA",method:"ACH/EFT",amt:22833865.93},
-  {e:"CA",m:"Mar",date:"Mar 06",bank:"BoA",method:"Check",amt:974622.30},
-  {e:"CA",m:"Mar",date:"Mar 09",bank:"BNPP",method:"Wire",amt:599170.90},
-  {e:"CA",m:"Mar",date:"Mar 13",bank:"BoA",method:"ACH/EFT",amt:12247651.90},
-  {e:"CA",m:"Mar",date:"Mar 13",bank:"BoA",method:"Check",amt:668601.85},
-  {e:"CA",m:"Mar",date:"Mar 16",bank:"BNPP",method:"Wire",amt:612580.92},
-  {e:"CA",m:"Mar",date:"Mar 20",bank:"BoA",method:"ACH/EFT",amt:13505521.13},
-  {e:"CA",m:"Mar",date:"Mar 20",bank:"BoA",method:"Check",amt:626748.40},
-  {e:"CA",m:"Mar",date:"Mar 23",bank:"BNPP",method:"Wire",amt:181524.25},
-  {e:"CA",m:"Mar",date:"Mar 27",bank:"BoA",method:"ACH/EFT",amt:12460206.79},
-  {e:"CA",m:"Mar",date:"Mar 27",bank:"BoA",method:"Check",amt:386645.51},
-  {e:"US",m:"Mar",date:"Mar 02",bank:"BNPP",method:"Wire",amt:226430.13},
-  {e:"US",m:"Mar",date:"Mar 02",bank:"JPM",method:"ACH/EFT",amt:13861.00},
-  {e:"US",m:"Mar",date:"Mar 05",bank:"JPM",method:"ACH/EFT",amt:43042354.50},
-  {e:"US",m:"Mar",date:"Mar 05",bank:"JPM",method:"Check",amt:5573383.94},
-  {e:"US",m:"Mar",date:"Mar 05",bank:"JPM",method:"Wire",amt:612269.55},
-  {e:"US",m:"Mar",date:"Mar 06",bank:"JPM",method:"Wire",amt:125000.00},
-  {e:"US",m:"Mar",date:"Mar 09",bank:"BNPP",method:"Wire",amt:386270.72},
-  {e:"US",m:"Mar",date:"Mar 12",bank:"JPM",method:"ACH/EFT",amt:118875283.26},
-  {e:"US",m:"Mar",date:"Mar 12",bank:"JPM",method:"Check",amt:7558842.66},
-  {e:"US",m:"Mar",date:"Mar 12",bank:"JPM",method:"Wire",amt:3293028.44},
-  {e:"US",m:"Mar",date:"Mar 16",bank:"BNPP",method:"Wire",amt:323609.17},
-  {e:"US",m:"Mar",date:"Mar 17",bank:"JPM",method:"ACH/EFT",amt:1137249.60},
-  {e:"US",m:"Mar",date:"Mar 19",bank:"JPM",method:"ACH/EFT",amt:48095466.27},
-  {e:"US",m:"Mar",date:"Mar 19",bank:"JPM",method:"Check",amt:6729496.44},
-  {e:"US",m:"Mar",date:"Mar 19",bank:"JPM",method:"Wire",amt:886739.50},
-  {e:"US",m:"Mar",date:"Mar 23",bank:"BNPP",method:"Wire",amt:330052.61},
-  {e:"US",m:"Mar",date:"Mar 26",bank:"JPM",method:"ACH/EFT",amt:60886407.96},
-  {e:"US",m:"Mar",date:"Mar 26",bank:"JPM",method:"Check",amt:5433685.44},
-  {e:"US",m:"Mar",date:"Mar 26",bank:"JPM",method:"Wire",amt:388907.69},
+const RAW = [
+  {e:"CA",m:"Feb",date:"Feb 10",bank:"BoA",method:"Other",amt:528024.24,name:"CertainTeed CA - Check - CAD - SPR 1294"},
+  {e:"CA",m:"Feb",date:"Feb 10",bank:"BoA",method:"ACH/EFT",amt:19792.16,name:"CertainTeed CA - ACH / EFT - CAD - SPR 1292"},
+  {e:"CA",m:"Feb",date:"Feb 13",bank:"BoA",method:"Check",amt:167952.86,name:"CertainTeed CA (1112, 1116) - CHECK - USD"},
+  {e:"CA",m:"Feb",date:"Feb 13",bank:"BoA",method:"Check",amt:223299.56,name:"CertainTeed CA (1112, 1116) - CHECK - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 13",bank:"BoA",method:"ACH/EFT",amt:1061.43,name:"CertainTeed CA (1112, 1116) - ACH / EFT - USD"},
+  {e:"CA",m:"Feb",date:"Feb 13",bank:"BoA",method:"ACH/EFT",amt:3026053.01,name:"CertainTeed CA (1112, 1116) - ACH / EFT - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 13",bank:"BoA",method:"Check",amt:263683.62,name:"CertainTeed CA - CHECK - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 13",bank:"BoA",method:"Check",amt:100058.05,name:"CertainTeed CA - CHECK - USD"},
+  {e:"CA",m:"Feb",date:"Feb 13",bank:"BoA",method:"ACH/EFT",amt:5692712.75,name:"CertainTeed CA - ACH / EFT - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 13",bank:"BoA",method:"ACH/EFT",amt:1796666.68,name:"CertainTeed CA - ACH / EFT - USD"},
+  {e:"CA",m:"Feb",date:"Feb 16",bank:"BNPP",method:"Wire",amt:13600.0,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD - ADDITIONAL RUN"},
+  {e:"CA",m:"Feb",date:"Feb 16",bank:"BNPP",method:"Wire",amt:205642.68,name:"CertainTeed CA (1112, 1116) - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"CA",m:"Feb",date:"Feb 16",bank:"BNPP",method:"Wire",amt:110173.5,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"CA",m:"Feb",date:"Feb 2",bank:"BNPP",method:"Wire",amt:4724.59,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD - ADDITIONAL RUN"},
+  {e:"CA",m:"Feb",date:"Feb 2",bank:"BNPP",method:"Wire",amt:5601794.21,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"CA",m:"Feb",date:"Feb 2",bank:"BoA",method:"ACH/EFT",amt:4692049.42,name:"CertainTeed CA (1112, 1116) - ACH - EFT - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 2",bank:"BoA",method:"Check",amt:147553.2,name:"CertainTeed CA (1112, 1116) - CHECK - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 2",bank:"BoA",method:"Check",amt:157912.2,name:"CertainTeed CA (1112, 1116) - CHECK - USD"},
+  {e:"CA",m:"Feb",date:"Feb 2",bank:"BoA",method:"ACH/EFT",amt:4692049.42,name:"CertainTeed CA (1112, 1116) - ACH - EFT - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 2",bank:"BoA",method:"ACH/EFT",amt:375.46,name:"CertainTeed CA (1112, 1116) - ACH - EFT - USD"},
+  {e:"CA",m:"Feb",date:"Feb 2",bank:"BoA",method:"ACH/EFT",amt:1517119.81,name:"CertainTeed CA - ACH - EFT - USD"},
+  {e:"CA",m:"Feb",date:"Feb 2",bank:"BoA",method:"ACH/EFT",amt:22081697.77,name:"CertainTeed CA - ACH - EFT - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 2",bank:"BoA",method:"Check",amt:121753.61,name:"CertainTeed CA - CHECK - USD"},
+  {e:"CA",m:"Feb",date:"Feb 2",bank:"BoA",method:"Check",amt:677322.89,name:"CertainTeed CA - CHECK - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 20",bank:"BoA",method:"ACH/EFT",amt:12000.0,name:"CertainTeed CA (1116) - ACH EFT - CAD - SPR 1327"},
+  {e:"CA",m:"Feb",date:"Feb 20",bank:"BoA",method:"Check",amt:20418.42,name:"CertainTeed CA (1112, 1116) - CHECK - USD"},
+  {e:"CA",m:"Feb",date:"Feb 20",bank:"BoA",method:"Check",amt:47914.22,name:"CertainTeed CA (1112, 1116) - CHECK - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 20",bank:"BoA",method:"ACH/EFT",amt:54499.6,name:"CertainTeed CA (1112, 1116) - ACH / EFT - USD"},
+  {e:"CA",m:"Feb",date:"Feb 20",bank:"BoA",method:"ACH/EFT",amt:5199297.21,name:"CertainTeed CA (1112, 1116) - ACH / EFT - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 20",bank:"BoA",method:"Check",amt:1765365.37,name:"CertainTeed CA - CHECK - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 20",bank:"BoA",method:"Check",amt:4683.36,name:"CertainTeed CA - CHECK - USD"},
+  {e:"CA",m:"Feb",date:"Feb 20",bank:"BoA",method:"ACH/EFT",amt:4862349.74,name:"CertainTeed CA - ACH / EFT - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 20",bank:"BoA",method:"ACH/EFT",amt:2723396.71,name:"CertainTeed CA - ACH / EFT - USD"},
+  {e:"CA",m:"Feb",date:"Feb 23",bank:"BNPP",method:"Wire",amt:55860.0,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD - ADDITIONAL RUN"},
+  {e:"CA",m:"Feb",date:"Feb 23",bank:"BNPP",method:"Wire",amt:100977.94,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"CA",m:"Feb",date:"Feb 23",bank:"BoA",method:"Check",amt:40000.0,name:"CertainTeed CA - CHECK - CAD - 1334"},
+  {e:"CA",m:"Feb",date:"Feb 24",bank:"BNPP",method:"Wire",amt:61992.51,name:"CertainTeed CA - WIRE - SPR-1341"},
+  {e:"CA",m:"Feb",date:"Feb 26",bank:"BoA",method:"ACH/EFT",amt:30950.07,name:"CertainTeed CA (1112) - ACH - EFT - CAD - SPR-1347"},
+  {e:"CA",m:"Feb",date:"Feb 26",bank:"BoA",method:"Check",amt:29947.65,name:"CertainTeed CA (1112) - CHECK - CAD - SPR 1348"},
+  {e:"CA",m:"Feb",date:"Feb 6",bank:"BoA",method:"Check",amt:39738.29,name:"CertainTeed CA (1112, 1116) - CHECK - USD"},
+  {e:"CA",m:"Feb",date:"Feb 6",bank:"BoA",method:"Check",amt:62639.48,name:"CertainTeed CA (1112, 1116) - CHECK - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 6",bank:"BoA",method:"ACH/EFT",amt:4167598.28,name:"CertainTeed CA (1112, 1116) - ACH / EFT - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 6",bank:"BoA",method:"ACH/EFT",amt:11247.69,name:"CertainTeed CA (1112, 1116) - ACH / EFT - USD"},
+  {e:"CA",m:"Feb",date:"Feb 6",bank:"BoA",method:"ACH/EFT",amt:6167976.83,name:"CertainTeed CA - ACH / EFT - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 6",bank:"BoA",method:"ACH/EFT",amt:1384216.49,name:"CertainTeed CA - ACH / EFT - USD"},
+  {e:"CA",m:"Feb",date:"Feb 6",bank:"BoA",method:"Check",amt:154602.46,name:"CertainTeed CA - CHECK - CAD"},
+  {e:"CA",m:"Feb",date:"Feb 6",bank:"BoA",method:"Check",amt:44412.2,name:"CertainTeed CA - CHECK - USD"},
+  {e:"CA",m:"Feb",date:"Feb 9",bank:"BNPP",method:"Wire",amt:37912.5,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD - ADDITIONAL RUN"},
+  {e:"CA",m:"Feb",date:"Feb 9",bank:"BNPP",method:"Wire",amt:441797.4,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"CA",m:"Feb",date:"Feb 9",bank:"BoA",method:"Check",amt:528024.24,name:"CertainTeed CA - CHECK - CAD - SPR 1291"},
+  {e:"CA",m:"Mar",date:"Mar 13",bank:"BoA",method:"ACH/EFT",amt:8033070.19,name:"CertainTeed CA - ACH / EFT - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 13",bank:"BoA",method:"ACH/EFT",amt:5044919.69,name:"CertainTeed CA (1112, 1116) - ACH / EFT - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 13",bank:"BoA",method:"ACH/EFT",amt:264323.71,name:"CertainTeed CA - ACH / EFT - USD"},
+  {e:"CA",m:"Mar",date:"Mar 13",bank:"BoA",method:"ACH/EFT",amt:75818.94,name:"CertainTeed CA (1112, 1116) - ACH / EFT - USD"},
+  {e:"CA",m:"Mar",date:"Mar 13",bank:"BoA",method:"Check",amt:253793.26,name:"CertainTeed CA (1112, 1116) - CHECK - USD"},
+  {e:"CA",m:"Mar",date:"Mar 13",bank:"BoA",method:"Check",amt:248485.32,name:"CertainTeed CA (1112, 1116) - CHECK - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 13",bank:"BoA",method:"Check",amt:108178.99,name:"CertainTeed CA - CHECK - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 13",bank:"BoA",method:"Check",amt:16290.83,name:"CertainTeed CA - CHECK - USD"},
+  {e:"CA",m:"Mar",date:"Mar 16",bank:"BNPP",method:"Wire",amt:181524.25,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"CA",m:"Mar",date:"Mar 16",bank:"BoA",method:"ACH/EFT",amt:87388.6,name:"CertainTeed CA - ACH / EFT - CAD - SPR 1395"},
+  {e:"CA",m:"Mar",date:"Mar 2",bank:"BNPP",method:"Wire",amt:7527.22,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD - ADDITIONAL RUN"},
+  {e:"CA",m:"Mar",date:"Mar 2",bank:"BNPP",method:"Wire",amt:591643.68,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"CA",m:"Mar",date:"Mar 2",bank:"BoA",method:"ACH/EFT",amt:122648.95,name:"CertainTeed CA (1112, 1116) - ACH / EFT - USD"},
+  {e:"CA",m:"Mar",date:"Mar 2",bank:"BoA",method:"Check",amt:86669.24,name:"CertainTeed CA (1112, 1116) - CHECK - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 2",bank:"BoA",method:"ACH/EFT",amt:5253986.32,name:"CertainTeed CA - ACH / EFT - USD"},
+  {e:"CA",m:"Mar",date:"Mar 2",bank:"BoA",method:"Check",amt:176582.73,name:"CertainTeed CA (1112, 1116) - CHECK - USD"},
+  {e:"CA",m:"Mar",date:"Mar 2",bank:"BoA",method:"ACH/EFT",amt:11981983.27,name:"CertainTeed CA - ACH / EFT - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 2",bank:"BoA",method:"ACH/EFT",amt:5455247.39,name:"CertainTeed CA (1112, 1116) - ACH / EFT - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 2",bank:"BoA",method:"Check",amt:244118.99,name:"CertainTeed CA - CHECK - USD"},
+  {e:"CA",m:"Mar",date:"Mar 2",bank:"BoA",method:"Check",amt:467251.34,name:"CertainTeed CA - CHECK - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 20",bank:"BoA",method:"Check",amt:94594.28,name:"CertainTeed CA (1112) - CHECK - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 20",bank:"BoA",method:"Check",amt:134235.46,name:"CertainTeed CA (1112) - CHECK - USD"},
+  {e:"CA",m:"Mar",date:"Mar 20",bank:"BoA",method:"ACH/EFT",amt:2757179.92,name:"CertainTeed CA (1112) - ACH / EFT - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 20",bank:"BoA",method:"ACH/EFT",amt:40483.79,name:"CertainTeed CA (1112) - ACH / EFT - USD"},
+  {e:"CA",m:"Mar",date:"Mar 20",bank:"BoA",method:"ACH/EFT",amt:2577623.86,name:"CertainTeed CA - ACH / EFT - USD"},
+  {e:"CA",m:"Mar",date:"Mar 20",bank:"BoA",method:"Check",amt:53421.58,name:"CertainTeed CA - CHECK - USD"},
+  {e:"CA",m:"Mar",date:"Mar 20",bank:"BoA",method:"Check",amt:104394.19,name:"CertainTeed CA - CHECK - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 20",bank:"BoA",method:"ACH/EFT",amt:6875616.29,name:"CertainTeed CA - ACH / EFT - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 23",bank:"BNPP",method:"Wire",amt:68175.45,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD - Additional run"},
+  {e:"CA",m:"Mar",date:"Mar 23",bank:"BNPP",method:"Wire",amt:37419.28,name:"CertainTeed CA (1112, 1116) - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"CA",m:"Mar",date:"Mar 23",bank:"BNPP",method:"Wire",amt:517211.47,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"CA",m:"Mar",date:"Mar 26",bank:"BoA",method:"ACH/EFT",amt:209302.93,name:"CertainTeed CA - ACH / EFT - CAD - SPR 1423 & 1424"},
+  {e:"CA",m:"Mar",date:"Mar 27",bank:"BoA",method:"ACH/EFT",amt:2742232.67,name:"CertainTeed CA - ACH / EFT - CAD - SPR 1433"},
+  {e:"CA",m:"Mar",date:"Mar 27",bank:"BoA",method:"ACH/EFT",amt:2866911.13,name:"CertainTeed CA (1112) - ACH / EFT - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 27",bank:"BoA",method:"Check",amt:259367.78,name:"CertainTeed CA (1112) - CHECK - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 27",bank:"BoA",method:"Check",amt:833679.03,name:"CertainTeed CA (1112) - CHECK - USD"},
+  {e:"CA",m:"Mar",date:"Mar 27",bank:"BoA",method:"ACH/EFT",amt:66970.98,name:"CertainTeed CA (1112) - ACH / EFT - USD"},
+  {e:"CA",m:"Mar",date:"Mar 27",bank:"BoA",method:"Check",amt:115333.6,name:"CertainTeed CA - CHECK - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 27",bank:"BoA",method:"Check",amt:288302.15,name:"CertainTeed CA - CHECK - USD"},
+  {e:"CA",m:"Mar",date:"Mar 27",bank:"BoA",method:"ACH/EFT",amt:8502718.25,name:"CertainTeed CA - ACH / EFT - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 27",bank:"BoA",method:"ACH/EFT",amt:466924.02,name:"CertainTeed CA - ACH / EFT - USD"},
+  {e:"CA",m:"Mar",date:"Mar 4",bank:"BoA",method:"ACH/EFT",amt:20000.0,name:"CertainTeed CA - ACH EFT - CAD - SPR 1359"},
+  {e:"CA",m:"Mar",date:"Mar 6",bank:"BoA",method:"ACH/EFT",amt:52000.0,name:"CertainTeed CA - ACH / EFT - CAD - SPR 1369"},
+  {e:"CA",m:"Mar",date:"Mar 6",bank:"BoA",method:"Check",amt:288927.38,name:"CertainTeed CA (1112, 1116) - CHECK - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 6",bank:"BoA",method:"Check",amt:146237.6,name:"CertainTeed CA (1112, 1116) - CHECK - USD"},
+  {e:"CA",m:"Mar",date:"Mar 6",bank:"BoA",method:"ACH/EFT",amt:7212518.82,name:"CertainTeed CA (1112, 1116) - ACH / EFT - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 6",bank:"BoA",method:"ACH/EFT",amt:70818.01,name:"CertainTeed CA (1112, 1116) - ACH / EFT - USD"},
+  {e:"CA",m:"Mar",date:"Mar 6",bank:"BoA",method:"Check",amt:221139.27,name:"CertainTeed CA - CHECK - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 6",bank:"BoA",method:"Check",amt:12297.6,name:"CertainTeed CA - CHECK - USD"},
+  {e:"CA",m:"Mar",date:"Mar 6",bank:"BoA",method:"ACH/EFT",amt:4637048.75,name:"CertainTeed CA - ACH / EFT - CAD"},
+  {e:"CA",m:"Mar",date:"Mar 6",bank:"BoA",method:"ACH/EFT",amt:268176.37,name:"CertainTeed CA - ACH / EFT - USD"},
+  {e:"CA",m:"Mar",date:"Mar 9",bank:"BNPP",method:"Wire",amt:286076.32,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD - ADDITIONAL RUN"},
+  {e:"CA",m:"Mar",date:"Mar 9",bank:"BNPP",method:"Wire",amt:36742.21,name:"CertainTeed CA (1112, 1116) - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"CA",m:"Mar",date:"Mar 9",bank:"BNPP",method:"Wire",amt:289762.39,name:"CertainTeed CA - WIRE - AUD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"CA",m:"Mar",date:"Mar 9",bank:"BoA",method:"ACH/EFT",amt:7089.95,name:"CertainTeed CA - ACH / EFT - CAD - SPR 1376"},
+  {e:"US",m:"Feb",date:"Feb 11",bank:"JPM",method:"Check",amt:1920.0,name:"CertainTeed US - CHECK - USD - 1298, 1299"},
+  {e:"US",m:"Feb",date:"Feb 12",bank:"JPM",method:"ACH/EFT",amt:3055.0,name:"CertainTeed US - ACH / EFT - USD - SPR 1306"},
+  {e:"US",m:"Feb",date:"Feb 12",bank:"JPM",method:"ACH/EFT",amt:1080096.28,name:"CertainTeed US - ACH / EFT - USD - SPR 1305"},
+  {e:"US",m:"Feb",date:"Feb 12",bank:"JPM",method:"Wire",amt:597161.36,name:"CertainTeed US - WIRE - USD"},
+  {e:"US",m:"Feb",date:"Feb 12",bank:"JPM",method:"ACH/EFT",amt:52848797.6,name:"CertainTeed US - ACH - EFT - USD"},
+  {e:"US",m:"Feb",date:"Feb 12",bank:"JPM",method:"Check",amt:6401392.77,name:"CertainTeed US - CHECK - USD"},
+  {e:"US",m:"Feb",date:"Feb 13",bank:"JPM",method:"ACH/EFT",amt:5600.0,name:"CertainTeed US - ACH - EFT - USD - SPR-1308"},
+  {e:"US",m:"Feb",date:"Feb 13",bank:"JPM",method:"ACH/EFT",amt:13825.35,name:"CertainTeed US - ACH - EFT - USD - SPR-1309"},
+  {e:"US",m:"Feb",date:"Feb 16",bank:"BNPP",method:"Wire",amt:196086.9,name:"CertainTeed US - WIRE - AUD, CAD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"US",m:"Feb",date:"Feb 17",bank:"JPM",method:"ACH/EFT",amt:114333.34,name:"CertainTeed US - ACH / EFT - USD SPR 1314"},
+  {e:"US",m:"Feb",date:"Feb 19",bank:"JPM",method:"ACH/EFT",amt:51084102.57,name:"CertainTeed US - ACH - EFT - USD"},
+  {e:"US",m:"Feb",date:"Feb 19",bank:"JPM",method:"Wire",amt:582912.93,name:"CertainTeed US - WIRE - USD"},
+  {e:"US",m:"Feb",date:"Feb 19",bank:"JPM",method:"Check",amt:4383467.44,name:"CertainTeed US - CHECK - USD"},
+  {e:"US",m:"Feb",date:"Feb 2",bank:"BNPP",method:"Wire",amt:1304749.94,name:"CertainTeed US - WIRE - AUD, CAD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"US",m:"Feb",date:"Feb 2",bank:"JPM",method:"ACH/EFT",amt:74528.07,name:"CertainTeed US - ACH - USD- SPR 1271, 1272"},
+  {e:"US",m:"Feb",date:"Feb 2",bank:"JPM",method:"ACH/EFT",amt:276361.1,name:"CertainTeed US - ACH - USD- SPR 1267"},
+  {e:"US",m:"Feb",date:"Feb 20",bank:"JPM",method:"ACH/EFT",amt:56700.0,name:"CertainTeed US - ACH / EFT - USD - SPR 1328"},
+  {e:"US",m:"Feb",date:"Feb 23",bank:"BNPP",method:"Wire",amt:226430.13,name:"CertainTeed US - WIRE - AUD, CAD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"US",m:"Feb",date:"Feb 24",bank:"JPM",method:"Check",amt:2876.48,name:"CertainTeed US - CHECK - USD SPR - 1340"},
+  {e:"US",m:"Feb",date:"Feb 26",bank:"JPM",method:"Check",amt:5573383.94,name:"CertainTeed US - CHECK - USD"},
+  {e:"US",m:"Feb",date:"Feb 26",bank:"JPM",method:"ACH/EFT",amt:43042354.5,name:"CertainTeed US - ACH / EFT - USD"},
+  {e:"US",m:"Feb",date:"Feb 26",bank:"JPM",method:"Wire",amt:612269.55,name:"CertainTeed US - WIRE - USD"},
+  {e:"US",m:"Feb",date:"Feb 27",bank:"JPM",method:"ACH/EFT",amt:43266.67,name:"CertainTeed US - ACH EFT - USD - SPR 1351"},
+  {e:"US",m:"Feb",date:"Feb 5",bank:"JPM",method:"ACH/EFT",amt:122545881.66,name:"CertainTeed US - ACH / EFT - USD"},
+  {e:"US",m:"Feb",date:"Feb 5",bank:"JPM",method:"Wire",amt:1840088.8,name:"CertainTeed US - WIRE - USD"},
+  {e:"US",m:"Feb",date:"Feb 5",bank:"JPM",method:"Check",amt:7688250.65,name:"CertainTeed US - CHECK - USD"},
+  {e:"US",m:"Feb",date:"Feb 6",bank:"JPM",method:"ACH/EFT",amt:136435.31,name:"CertainTeed US - ACH - USD- SPR 1287"},
+  {e:"US",m:"Feb",date:"Feb 9",bank:"BNPP",method:"Wire",amt:549075.96,name:"CertainTeed US - WIRE - AUD, CAD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"US",m:"Mar",date:"Mar 10",bank:"JPM",method:"Check",amt:2876.48,name:"CertainTeed US - CHECK - USD - SPR 1383"},
+  {e:"US",m:"Mar",date:"Mar 10",bank:"JPM",method:"ACH/EFT",amt:1137249.6,name:"CertainTeed US - ACH - EFT - USD - Additional run"},
+  {e:"US",m:"Mar",date:"Mar 10",bank:"JPM",method:"ACH/EFT",amt:38536.27,name:"CertainTeed US - ACH / EFT - USD - SPR 1380"},
+  {e:"US",m:"Mar",date:"Mar 12",bank:"JPM",method:"ACH/EFT",amt:46405831.93,name:"CertainTeed US - ACH / EFT - USD"},
+  {e:"US",m:"Mar",date:"Mar 12",bank:"JPM",method:"Check",amt:6534990.44,name:"CertainTeed US - CHECK - USD"},
+  {e:"US",m:"Mar",date:"Mar 12",bank:"JPM",method:"Wire",amt:886739.5,name:"CertainTeed US - WIRE - USD"},
+  {e:"US",m:"Mar",date:"Mar 13",bank:"JPM",method:"Check",amt:194506.0,name:"CertainTeed US - CHECK - USD - SPR 1389"},
+  {e:"US",m:"Mar",date:"Mar 16",bank:"BNPP",method:"Wire",amt:330052.61,name:"CertainTeed US - WIRE - AUD, CAD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"US",m:"Mar",date:"Mar 16",bank:"JPM",method:"ACH/EFT",amt:14460.95,name:"CertainTeed US - ACH / EFT - USD - SPR 1396"},
+  {e:"US",m:"Mar",date:"Mar 16",bank:"JPM",method:"ACH/EFT",amt:1675173.39,name:"CertainTeed US - ACH - EFT - USD - SPR-1394"},
+  {e:"US",m:"Mar",date:"Mar 19",bank:"JPM",method:"ACH/EFT",amt:60501579.31,name:"CertainTeed US - ACH - EFT - USD"},
+  {e:"US",m:"Mar",date:"Mar 19",bank:"JPM",method:"Check",amt:5433685.44,name:"CertainTeed US - CHECK - USD"},
+  {e:"US",m:"Mar",date:"Mar 19",bank:"JPM",method:"Wire",amt:388907.69,name:"CertainTeed US - WIRE - USD"},
+  {e:"US",m:"Mar",date:"Mar 2",bank:"BNPP",method:"Wire",amt:386270.72,name:"CertainTeed US - WIRE - AUD, CAD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"US",m:"Mar",date:"Mar 20",bank:"JPM",method:"ACH/EFT",amt:26957.04,name:"CertainTeed US - ACH / EFT - USD - SPR 1403"},
+  {e:"US",m:"Mar",date:"Mar 23",bank:"BNPP",method:"Wire",amt:1098900.0,name:"CertainTeed US - WIRE - AUD, CAD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"US",m:"Mar",date:"Mar 23",bank:"JPM",method:"ACH/EFT",amt:352860.0,name:"CertainTeed US - ACH / EFT - USD - SPR 1408 & 1410"},
+  {e:"US",m:"Mar",date:"Mar 24",bank:"JPM",method:"Check",amt:12388.4,name:"CertainTeed US - CHECK - USD - SPR 1414"},
+  {e:"US",m:"Mar",date:"Mar 25",bank:"JPM",method:"ACH/EFT",amt:5011.61,name:"CertainTeed US - ACH / EFT - USD - SPR 1418"},
+  {e:"US",m:"Mar",date:"Mar 26",bank:"JPM",method:"ACH/EFT",amt:45356447.18,name:"CertainTeed US - ACH / EFT - USD"},
+  {e:"US",m:"Mar",date:"Mar 26",bank:"JPM",method:"Wire",amt:3740060.43,name:"CertainTeed US - WIRE - USD"},
+  {e:"US",m:"Mar",date:"Mar 26",bank:"JPM",method:"Check",amt:4522335.14,name:"CertainTeed US - CHECK - USD"},
+  {e:"US",m:"Mar",date:"Mar 27",bank:"JPM",method:"ACH/EFT",amt:32524.58,name:"CertainTeed US - ACH / EFT - USD - SPR 1431"},
+  {e:"US",m:"Mar",date:"Mar 27",bank:"JPM",method:"ACH/EFT",amt:66970.98,name:"CertainTeed US - ACH / EFT - USD - SPR 1431"},
+  {e:"US",m:"Mar",date:"Mar 27",bank:"JPM",method:"ACH/EFT",amt:74940.6,name:"CertainTeed US - ACH / EFT - USD - SPR 1426 & 1429"},
+  {e:"US",m:"Mar",date:"Mar 30",bank:"JPM",method:"ACH/EFT",amt:44224.28,name:"CertainTeed US - ACH / EFT - USD - SPR 1427"},
+  {e:"US",m:"Mar",date:"Mar 31",bank:"JPM",method:"ACH/EFT",amt:57553.0,name:"CertainTeed US - ACH / EFT - USD - SPR 1437"},
+  {e:"US",m:"Mar",date:"Mar 4",bank:"JPM",method:"Wire",amt:125000.0,name:"CertainTeed US - WIRE - USD - SPR 1362"},
+  {e:"US",m:"Mar",date:"Mar 5",bank:"JPM",method:"ACH/EFT",amt:34370.0,name:"CertainTeed US - ACH / EFT - USD - SPR 1364"},
+  {e:"US",m:"Mar",date:"Mar 5",bank:"JPM",method:"ACH/EFT",amt:118675809.23,name:"CertainTeed US - ACH - EFT - USD"},
+  {e:"US",m:"Mar",date:"Mar 5",bank:"JPM",method:"Check",amt:7555966.18,name:"CertainTeed US - CHECK - USD"},
+  {e:"US",m:"Mar",date:"Mar 5",bank:"JPM",method:"Wire",amt:3293028.44,name:"CertainTeed US - WIRE - USD"},
+  {e:"US",m:"Mar",date:"Mar 6",bank:"JPM",method:"ACH/EFT",amt:41395.0,name:"CertainTeed US - ACH - EFT - USD - SPR-1367"},
+  {e:"US",m:"Mar",date:"Mar 9",bank:"BNPP",method:"Wire",amt:323609.17,name:"CertainTeed US - WIRE - AUD, CAD, CHF, EUR, GBP, JPY, MXN, SEK, SGD"},
+  {e:"US",m:"Mar",date:"Mar 9",bank:"JPM",method:"ACH/EFT",amt:55172.76,name:"CertainTeed US - ACH / EFT - USD - SPR 1375"},
+  {e:"US",m:"Mar",date:"Mar 9",bank:"JPM",method:"ACH/EFT",amt:30000.0,name:"CertainTeed US - ACH / EFT - USD - SPR 1370"}
 ];
+const C={caFeb:'#4DB1B3',caMar:'#2a8a8c',usFeb:'#0195D6',usMar:'#0F5299'};
+const fmtM    = v=>'$'+(v/1e6).toFixed(1)+'M';
+const fmtFull = v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sumArr  = a=>a.reduce((s,r)=>s+r.amt,0);
+const filterEM= (e,m)=>RAW.filter(r=>r.e===e&&r.m===m);
+const filterE = e=>RAW.filter(r=>r.e===e);
+const sortDates = arr => [...new Set(arr.map(r=>r.date))].sort((a,b)=>{
+  const parse = d => { const [mo,dy] = d.split(' '); const months={Jan:1,Feb:2,Mar:3,Apr:4}; return months[mo]*100+parseInt(dy); };
+  return parse(a)-parse(b);
+});
+const dateSum = (arr,d)=>+(arr.filter(r=>r.date===d).reduce((s,r)=>s+r.amt,0)/1e6).toFixed(3);
+const bankBadge = b=>b==='JPM'?'badge-jpm':b==='BoA'?'badge-boa':'badge-bnpp';
+const set = (id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
 
-const C = { caFeb:'#4DB1B3', caMar:'#2a8a8c', usFeb:'#0195D6', usMar:'#0F5299' };
-const fmtM    = v => '$'+(v/1e6).toFixed(1)+'M';
-const fmtFull = v => '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const sumArr  = a => a.reduce((s,r)=>s+r.amt,0);
-const filter  = (e,m) => rows.filter(r=>r.e===e&&r.m===m);
-const filterE = e => rows.filter(r=>r.e===e);
-const uniqueDates = arr => [...new Set(arr.map(r=>r.date))].sort();
-const dateSum = (arr,d) => +(arr.filter(r=>r.date===d).reduce((s,r)=>s+r.amt,0)/1e6).toFixed(3);
-const bankBadge = b => b==='JPM'?'badge-jpm':b==='BoA'?'badge-boa':'badge-bnpp';
-const set = (id,v) => { const el=document.getElementById(id); if(el) el.textContent=v; };
+const caFeb=filterEM('CA','Feb'),caMar=filterEM('CA','Mar');
+const usFeb=filterEM('US','Feb'),usMar=filterEM('US','Mar');
+const caAll=filterE('CA'),usAll=filterE('US');
 
-const caFeb=filter('CA','Feb'), caMar=filter('CA','Mar');
-const usFeb=filter('US','Feb'), usMar=filter('US','Mar');
-const caAll=filterE('CA'), usAll=filterE('US');
+set('g-ca-feb',fmtM(sumArr(caFeb)));set('g-ca-mar',fmtM(sumArr(caMar)));
+set('g-us-feb',fmtM(sumArr(usFeb)));set('g-us-mar',fmtM(sumArr(usMar)));
+set('ca-ov-feb',fmtM(sumArr(caFeb)));set('ca-ov-mar',fmtM(sumArr(caMar)));set('ca-ov-combined',fmtM(sumArr(caAll)));
+set('ca-feb-total',fmtM(sumArr(caFeb)));set('ca-feb-runs',sortDates(caFeb).length);
+set('ca-mar-total',fmtM(sumArr(caMar)));set('ca-mar-runs',sortDates(caMar).length);
+set('us-ov-feb',fmtM(sumArr(usFeb)));set('us-ov-mar',fmtM(sumArr(usMar)));set('us-ov-combined',fmtM(sumArr(usAll)));
+set('us-feb-total',fmtM(sumArr(usFeb)));set('us-feb-runs',sortDates(usFeb).length);
+set('us-mar-total',fmtM(sumArr(usMar)));set('us-mar-runs',sortDates(usMar).length);
 
-// Metrics
-set('g-ca-feb', fmtM(sumArr(caFeb)));
-set('g-ca-mar', fmtM(sumArr(caMar)));
-set('g-us-feb', fmtM(sumArr(usFeb)));
-set('g-us-mar', fmtM(sumArr(usMar)));
-set('ca-ov-feb', fmtM(sumArr(caFeb)));
-set('ca-ov-mar', fmtM(sumArr(caMar)));
-set('ca-ov-combined', fmtM(sumArr(caAll)));
-set('ca-feb-total', fmtM(sumArr(caFeb)));
-set('ca-feb-runs', uniqueDates(caFeb).length);
-set('ca-mar-total', fmtM(sumArr(caMar)));
-set('ca-mar-runs', uniqueDates(caMar).length);
-set('us-ov-feb', fmtM(sumArr(usFeb)));
-set('us-ov-mar', fmtM(sumArr(usMar)));
-set('us-ov-combined', fmtM(sumArr(usAll)));
-set('us-feb-total', fmtM(sumArr(usFeb)));
-set('us-feb-runs', uniqueDates(usFeb).length);
-set('us-mar-total', fmtM(sumArr(usMar)));
-set('us-mar-runs', uniqueDates(usMar).length);
-
-// Chart base
-const base = {
-  responsive:true, maintainAspectRatio:false,
-  plugins:{ legend:{display:false} },
+const base={
+  responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
   scales:{
-    y:{ ticks:{callback:v=>'$'+v+'M',color:'#6b7280',font:{size:11}}, grid:{color:'rgba(15,82,153,0.06)'}, border:{display:false} },
-    x:{ ticks:{autoSkip:false,maxRotation:45,color:'#6b7280',font:{size:11}}, grid:{display:false}, border:{display:false} }
+    y:{ticks:{callback:v=>'$'+v+'M',color:'#6b7280',font:{size:11}},grid:{color:'rgba(15,82,153,0.06)'},border:{display:false}},
+    x:{ticks:{autoSkip:false,maxRotation:45,color:'#6b7280',font:{size:11}},grid:{display:false},border:{display:false}}
   }
 };
-const tip1   = { tooltip:{callbacks:{label:c=>'$'+c.parsed.y.toFixed(1)+'M'}} };
-const tipIdx = { tooltip:{mode:'index',intersect:false,callbacks:{label:c=>c.parsed.y>0?c.dataset.label+': $'+c.parsed.y.toFixed(1)+'M':null,filter:i=>i.parsed.y>0}} };
+const tip1={tooltip:{callbacks:{label:c=>'$'+c.parsed.y.toFixed(1)+'M'}}};
+const tipIdx={tooltip:{mode:'index',intersect:false,callbacks:{label:c=>c.parsed.y>0?c.dataset.label+': $'+c.parsed.y.toFixed(1)+'M':null,filter:i=>i.parsed.y>0}}};
 
-function mkBar(id, labels, data, colors) {
-  const bg = Array.isArray(colors) ? colors : Array(labels.length).fill(colors);
-  new Chart(document.getElementById(id),{
-    type:'bar',
-    data:{labels,datasets:[{data,backgroundColor:bg,borderRadius:6,borderSkipped:false}]},
-    options:{...base,plugins:{...base.plugins,...tip1}}
-  });
+function mkBar(id,labels,data,colors){
+  new Chart(document.getElementById(id),{type:'bar',data:{labels,datasets:[{data,backgroundColor:Array.isArray(colors)?colors:Array(labels.length).fill(colors),borderRadius:6,borderSkipped:false}]},options:{...base,plugins:{...base.plugins,...tip1}}});
 }
-function mkGrouped(id, labels, datasets) {
-  new Chart(document.getElementById(id),{
-    type:'bar',
-    data:{labels,datasets},
-    options:{...base,plugins:{...base.plugins,...tipIdx}}
-  });
+function mkGrouped(id,labels,datasets){
+  new Chart(document.getElementById(id),{type:'bar',data:{labels,datasets},options:{...base,plugins:{...base.plugins,...tipIdx}}});
 }
 
-// ── Charts ─────────────────────────────────────────
-
-// Global totals
-mkBar('c-global-totals',
-  ['CT CA — Feb','CT CA — Mar','CT US — Feb','CT US — Mar'],
+mkBar('c-global-totals',['CT CA — Feb','CT CA — Mar','CT US — Feb','CT US — Mar'],
   [sumArr(caFeb),sumArr(caMar),sumArr(usFeb),sumArr(usMar)].map(v=>+(v/1e6).toFixed(2)),
-  [C.caFeb,C.caMar,C.usFeb,C.usMar]
-);
+  [C.caFeb,C.caMar,C.usFeb,C.usMar]);
 
-// Global grouped by date
-const allDates=[...new Set(rows.map(r=>r.date))].sort();
-mkGrouped('c-global-dates', allDates, [
+const allDates=[...new Set(RAW.map(r=>r.date))].sort((a,b)=>{
+  const p=d=>{const[mo,dy]=d.split(' ');const m={Jan:1,Feb:2,Mar:3,Apr:4};return m[mo]*100+parseInt(dy);};return p(a)-p(b);});
+mkGrouped('c-global-dates',allDates,[
   {label:'CT CA — Feb',data:allDates.map(d=>dateSum(caFeb,d)||0),backgroundColor:C.caFeb,borderRadius:3},
   {label:'CT CA — Mar',data:allDates.map(d=>dateSum(caMar,d)||0),backgroundColor:C.caMar,borderRadius:3},
   {label:'CT US — Feb',data:allDates.map(d=>dateSum(usFeb,d)||0),backgroundColor:C.usFeb,borderRadius:3},
   {label:'CT US — Mar',data:allDates.map(d=>dateSum(usMar,d)||0),backgroundColor:C.usMar,borderRadius:3},
 ]);
-
-// CA overview
 mkBar('c-ca-ov-bar',['February','March'],[+(sumArr(caFeb)/1e6).toFixed(2),+(sumArr(caMar)/1e6).toFixed(2)],[C.caFeb,C.caMar]);
-const caDates=[...new Set(caAll.map(r=>r.date))].sort();
-mkGrouped('c-ca-ov-dates', caDates, [
+const caDates=sortDates(caAll);
+mkGrouped('c-ca-ov-dates',caDates,[
   {label:'Feb',data:caDates.map(d=>dateSum(caFeb,d)||0),backgroundColor:C.caFeb,borderRadius:3},
   {label:'Mar',data:caDates.map(d=>dateSum(caMar,d)||0),backgroundColor:C.caMar,borderRadius:3},
 ]);
-
-// CA month bars
-mkBar('c-ca-feb', uniqueDates(caFeb), uniqueDates(caFeb).map(d=>dateSum(caFeb,d)), C.caFeb);
-mkBar('c-ca-mar', uniqueDates(caMar), uniqueDates(caMar).map(d=>dateSum(caMar,d)), C.caMar);
-
-// US overview
+mkBar('c-ca-feb',sortDates(caFeb),sortDates(caFeb).map(d=>dateSum(caFeb,d)),C.caFeb);
+mkBar('c-ca-mar',sortDates(caMar),sortDates(caMar).map(d=>dateSum(caMar,d)),C.caMar);
 mkBar('c-us-ov-bar',['February','March'],[+(sumArr(usFeb)/1e6).toFixed(2),+(sumArr(usMar)/1e6).toFixed(2)],[C.usFeb,C.usMar]);
-const usDates=[...new Set(usAll.map(r=>r.date))].sort();
-mkGrouped('c-us-ov-dates', usDates, [
+const usDates=sortDates(usAll);
+mkGrouped('c-us-ov-dates',usDates,[
   {label:'Feb',data:usDates.map(d=>dateSum(usFeb,d)||0),backgroundColor:C.usFeb,borderRadius:3},
   {label:'Mar',data:usDates.map(d=>dateSum(usMar,d)||0),backgroundColor:C.usMar,borderRadius:3},
 ]);
+mkBar('c-us-feb',sortDates(usFeb),sortDates(usFeb).map(d=>dateSum(usFeb,d)),C.usFeb);
+mkBar('c-us-mar',sortDates(usMar),sortDates(usMar).map(d=>dateSum(usMar,d)),C.usMar);
 
-// US month bars
-mkBar('c-us-feb', uniqueDates(usFeb), uniqueDates(usFeb).map(d=>dateSum(usFeb,d)), C.usFeb);
-mkBar('c-us-mar', uniqueDates(usMar), uniqueDates(usMar).map(d=>dateSum(usMar,d)), C.usMar);
-
-// ── Tables ─────────────────────────────────────────
-function makeGlobalTable(id, arr) {
-  const el=document.getElementById(id); if(!el) return;
-  const total=sumArr(arr);
-  el.innerHTML=
-    `<thead><tr><th>Date</th><th>Entity</th><th>Bank</th><th>Method</th><th class="amt">Amount</th></tr></thead>`+
-    '<tbody>'+arr.map(r=>`<tr>
-      <td>${r.date}</td><td>CT ${r.e}</td>
-      <td><span class="badge ${bankBadge(r.bank)}">${r.bank}</span></td>
-      <td><span class="method-pill">${r.method}</span></td>
-      <td class="amt">${fmtFull(r.amt)}</td>
-    </tr>`).join('')+'</tbody>'+
-    `<tfoot><tr><td colspan="4">Total</td><td class="amt">${fmtFull(total)}</td></tr></tfoot>`;
+function buildExpandableTable(containerId,rows,isTeal,showEntity){
+  const container=document.getElementById(containerId);
+  if(!container)return;
+  const hdrBg=isTeal?'#2a8a8c':'#0F5299';
+  const ftBg=isTeal?'#e7f7f7':'#e8f0f9';
+  const ftBdr=isTeal?'#2a8a8c':'#0F5299';
+  const ftColor=isTeal?'#2a8a8c':'#0F5299';
+  const dateKeys=sortDates(rows);
+  const groups=dateKeys.map(date=>({date,runs:rows.filter(r=>r.date===date),total:rows.filter(r=>r.date===date).reduce((s,r)=>s+r.amt,0)}));
+  const grandTotal=rows.reduce((s,r)=>s+r.amt,0);
+  const thEntity=showEntity?'<th>Entity</th>':'';
+  const tdColspan=showEntity?5:4;
+  let html=`<table><thead><tr style="background:${hdrBg}"><th style="width:130px">Date</th>${thEntity}<th>Bank</th><th>Method</th><th class="amt">Amount</th></tr></thead><tbody>`;
+  groups.forEach((g,gi)=>{
+    const gid=`grp-${containerId}-${gi}`;
+    const n=g.runs.length;
+    html+=`<tr class="group-row" data-group="${gid}"><td><div class="group-date-cell"><span class="chevron">&#9658;</span><strong>${g.date}</strong><span class="run-count">${n} run${n>1?'s':''}</span></div></td>${showEntity?'<td></td>':''}<td></td><td></td><td class="amt">${fmtFull(g.total)}</td></tr>`;
+    g.runs.forEach(r=>{
+      const ec=showEntity?`<td style="color:#6b7280">CT ${r.e}</td>`:'';
+      html+=`<tr class="detail-row" data-parent="${gid}"><td style="color:#6b7280">${r.date}</td>${ec}<td><span class="badge ${bankBadge(r.bank)}">${r.bank}</span></td><td><span class="method-pill">${r.method}</span><span class="run-name">${r.name}</span></td><td class="amt">${fmtFull(r.amt)}</td></tr>`;
+    });
+  });
+  html+=`</tbody><tfoot><tr style="background:${ftBg};border-top:2px solid ${ftBdr}"><td colspan="${tdColspan}" style="color:${ftColor};font-weight:700;padding:12px 16px">Total</td><td class="amt" style="color:${ftColor};font-weight:700;padding:12px 16px;text-align:right;font-variant-numeric:tabular-nums">${fmtFull(grandTotal)}</td></tr></tfoot></table>`;
+  container.innerHTML=html;
+  container.querySelectorAll('tr.group-row').forEach(row=>{
+    row.addEventListener('click',()=>{
+      const gid=row.dataset.group,isOpen=row.classList.contains('open');
+      row.classList.toggle('open',!isOpen);
+      container.querySelectorAll(`tr.detail-row[data-parent="${gid}"]`).forEach(dr=>dr.classList.toggle('visible',!isOpen));
+    });
+  });
 }
-function makeTable(id, arr) {
-  const el=document.getElementById(id); if(!el) return;
-  const total=sumArr(arr);
-  el.innerHTML=
-    `<thead><tr><th>Date</th><th>Bank</th><th>Method</th><th class="amt">Amount</th></tr></thead>`+
-    '<tbody>'+arr.map(r=>`<tr>
-      <td>${r.date}</td>
-      <td><span class="badge ${bankBadge(r.bank)}">${r.bank}</span></td>
-      <td><span class="method-pill">${r.method}</span></td>
-      <td class="amt">${fmtFull(r.amt)}</td>
-    </tr>`).join('')+'</tbody>'+
-    `<tfoot><tr><td colspan="3">Total</td><td class="amt">${fmtFull(total)}</td></tr></tfoot>`;
-}
 
-const globalRows=[...rows].sort((a,b)=>a.date.localeCompare(b.date)||a.e.localeCompare(b.e));
-makeGlobalTable('t-global', globalRows);
-makeTable('t-ca-all', caAll);
-makeTable('t-ca-feb', caFeb);
-makeTable('t-ca-mar', caMar);
-makeTable('t-us-all', usAll);
-makeTable('t-us-feb', usFeb);
-makeTable('t-us-mar', usMar);
+const globalRows=[...RAW].sort((a,b)=>{
+  const p=d=>{const[mo,dy]=d.split(' ');const m={Jan:1,Feb:2,Mar:3,Apr:4};return m[mo]*100+parseInt(dy);};
+  return p(a.date)-p(b.date)||a.e.localeCompare(b.e);
+});
+buildExpandableTable('tc-global',globalRows,false,true);
+buildExpandableTable('tc-ca-all',caAll,true,false);
+buildExpandableTable('tc-ca-feb',caFeb,true,false);
+buildExpandableTable('tc-ca-mar',caMar,true,false);
+buildExpandableTable('tc-us-all',usAll,false,false);
+buildExpandableTable('tc-us-feb',usFeb,false,false);
+buildExpandableTable('tc-us-mar',usMar,false,false);
 
-// ── Navigation ─────────────────────────────────────
-const secondaryDefs = {
-  ca: [
-    {label:'Overview',      pane:'ca-sub-overview'},
-    {label:'February 2026', pane:'ca-sub-feb'},
-    {label:'March 2026',    pane:'ca-sub-mar'},
-  ],
-  us: [
-    {label:'Overview',      pane:'us-sub-overview'},
-    {label:'February 2026', pane:'us-sub-feb'},
-    {label:'March 2026',    pane:'us-sub-mar'},
-  ]
+const secondaryDefs={
+  ca:[{label:'Overview',pane:'ca-sub-overview'},{label:'February 2026',pane:'ca-sub-feb'},{label:'March 2026',pane:'ca-sub-mar'}],
+  us:[{label:'Overview',pane:'us-sub-overview'},{label:'February 2026',pane:'us-sub-feb'},{label:'March 2026',pane:'us-sub-mar'}]
 };
-
-function showSecondaryNav(entity) {
-  const nav=document.getElementById('sec-nav');
-  const inner=document.getElementById('sec-nav-inner');
-  if (!entity) { nav.classList.remove('visible'); return; }
-  nav.classList.add('visible');
-  inner.innerHTML='';
+function showSecondaryNav(entity){
+  const nav=document.getElementById('sec-nav'),inner=document.getElementById('sec-nav-inner');
+  if(!entity){nav.classList.remove('visible');return;}
+  nav.classList.add('visible');inner.innerHTML='';
   secondaryDefs[entity].forEach((def,i)=>{
     const btn=document.createElement('button');
     btn.className='secondary-tab'+(entity==='ca'?' ca-style':'')+(i===0?' active':'');
@@ -650,7 +577,6 @@ function showSecondaryNav(entity) {
     inner.appendChild(btn);
   });
 }
-
 document.querySelectorAll('.primary-tab').forEach(tab=>{
   tab.addEventListener('click',()=>{
     document.querySelectorAll('.primary-tab').forEach(t=>t.classList.remove('active'));
@@ -658,12 +584,8 @@ document.querySelectorAll('.primary-tab').forEach(tab=>{
     tab.classList.add('active');
     const p=tab.dataset.primary;
     document.getElementById('primary-'+p).classList.add('active');
-    if (p==='global') {
-      showSecondaryNav(null);
-    } else {
-      showSecondaryNav(p);
-      secondaryDefs[p].forEach((d,i)=>document.getElementById(d.pane).classList.toggle('active',i===0));
-    }
+    if(p==='global'){showSecondaryNav(null);}
+    else{showSecondaryNav(p);secondaryDefs[p].forEach((d,i)=>document.getElementById(d.pane).classList.toggle('active',i===0));}
   });
 });
 </script>
